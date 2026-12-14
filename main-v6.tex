@@ -1,0 +1,430 @@
+\documentclass[final,5p,times,twocolumn]{elsarticle}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{subcaption}
+\usepackage{url}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{lineno}
+\usepackage{newtxtext,newtxmath,amsmath,fixme}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=2.5cm, minimum height=1cm,text centered, draw=black, fill=gray!20]
+\tikzstyle{process} = [rectangle, minimum width=2.5cm, minimum height=1cm, text centered, draw=black, fill=blue!10]
+\tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=yellow!20]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+\usepackage{float}
+\journal{Nuclear Instruments and Methods A}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Millikelvin-Precision Thermometry with Coated Fiber Bragg Gratings for Cryogenic Environments}
+%Millikelvin-Precision Thermometry for Cryogenic Environments Using Coated Fiber Bragg Gratings}
+%R\&D on Millikelvin-Precision FBG Thermometry for Cryogenic Environments}
+\author{ 
+V. García, J. Álvarez, S. Benítez, J. Capó, A. Cervera, J. Soto-Ot\'on\fnref{fn1}, S. Teruel, N. Yahlali}
+
+\affiliation{
+    organization={Instituto de Física Corpuscular (IFIC), CSIC--Universitat de València},
+    city={Valencia},
+    country={Spain}
+}
+    \fntext[fn1]{Now at Nikhef National Institute of Subatomic Physics, Netherlands.}
+
+\date{\today}
+
+\begin{abstract}
+
+In this article we demonstrate the feasibility of millikelvin-precision thermometry in cryogenic environments using Fiber Bragg Gratings (FBGs). We examine the thermal sensitivity of several fiber configurations featuring different coating materials and thicknesses, focusing on polymeric coatings with high thermal expansion coefficients. The sensors are characterized in a pressure-regulated liquid-nitrogen bath, enabling precise temperature control between $77$ and $93~\text{K}$ monitored with reference Resistance Temperature Detectors (RTDs). Coating thickness proves to be the dominant factor, yielding a sensitivity of $\sim 20~\text{pm/K}$ for a $\sim 400~\mu\text{m}$ outer diameter over a $125~\mu\text{m}$ cladding. Paired with a fast optical interrogator and a $1~\text{s}$ moving-average filter, this enhanced sensitivity achieves an intrinsic thermal resolution below $2~\text{mK}$. Finally, the dynamic response of the system is evaluated against the reference RTDs, confirming its ability to track small yet abrupt temperature variations with a precision better than $5~\text{mK}$.
+
+\end{abstract}
+
+\begin{keyword}
+Cryogenic thermometry \sep Liquid nitrogen \sep Fiber Bragg Gratings (FBG) \sep Detectors \sep RTD \sep Temperature
+
+\end{keyword}
+
+\end{frontmatter}
+
+%para arxiv se comentan estas dos cosas, para la revista podemos dejar el número de línea:
+
+%\tableofcontents
+%\linenumbers
+
+% ==========================================
+\section{Introduction}
+% ==========================================
+\label{sec:intro}
+
+In environments where conventional electrical sensors, such as Resistance Temperature Detectors (RTDs), are limited by high electric fields or space constraints, Fiber Bragg Grating (FBG) sensors provide an attractive alternative. FBGs offer intrinsic electrical insulation, immunity to electromagnetic interference, and the capability to multiplex numerous sensors along a single optical fiber.
+
+Each FBG consists of a periodic modulation of the refractive index inscribed into the core of the optical fiber, acting as a wavelength-selective mirror. When illuminated by broadband or swept-laser light emitted by an optical interrogator, the grating reflects a narrow spectral band while transmitting the remaining light. Because this Bragg peak shifts with both temperature and mechanical strain, isolating the sensor from external strain is essential for accurate thermometry. Using wavelength-division multiplexing, the same interrogator can simultaneously track multiple gratings written at distinct center wavelengths along a single fiber~\cite{Othonos1997,Kashyap2009}. Although widely adopted for structural health monitoring at ambient temperatures, the use of FBGs for high-precision cryogenic thermometry remains comparatively underexplored.
+
+The development of FBG-based cryogenic sensing systems is being pursued in the context of the Deep Underground Neutrino Experiment (DUNE)~\cite{abi2020deepundergroundneutrinoexperiment}. DUNE employs Liquid Argon Time Projection Chamber (LArTPC) technology to reconstruct three-dimensional trajectories of charged particles traversing its large detector modules, which have approximate dimensions of $60 \times 12 \times 12~\text{m}^3$. The liquid argon (LAr), maintained at \(87~\text{K}\), serves as both the target material and the detection medium, and is continuously recirculated and purified to preserve image quality. Computational Fluid Dynamics (CFD) simulations—extensively used to design the recirculation system—predict a steady-state vertical temperature gradient of approximately \(20~\text{mK}\). Similar gradients have already been observed in the DUNE prototypes at CERN~\cite{Acciarri2020ProtoDUNE,RTDs_paper}. Accurately measuring these gradients is therefore essential to validate the CFD models and evaluate the performance of the LAr recirculation system.
+
+A thermal precision better than $5~\text{mK}$ is estimated to be required to resolve the $20~\text{mK}$ vertical gradient. This places stringent demands on both the optical interrogator and the FBG sensors. Because FBG thermal sensitivity is expected to depend strongly on the fiber coating, we evaluate the response of several fiber configurations with different coating materials and thicknesses, as well as their ability to track small temperature variations.
+
+This article is organized as follows. Section~\ref{sec:fbgs} introduces the principles of FBG sensing and the fiber configurations under study. Section~\ref{sec:method} describes the experimental setup, operating protocol, and data analysis. The experimental results are presented and discussed in Section~\ref{sec:results}, while the main conclusions are summarized in Section~\ref{sec:conclusions}.
+
+% ==========================================
+\section{Cryogenic sensing with FBGs}
+\label{sec:fbgs}
+
+\subsection{Sensitivity influencing factors}
+\label{subsec:sensitivity}
+
+The Bragg wavelength of an FBG sensor is given by
+
+\begin{equation}
+   \lambda_B = 2 n_{\text{eff}}\Lambda,
+\label{eq:bragg_wavelength}
+\end{equation}
+
+\noindent
+where $n_{\text{eff}}$ is the effective refractive index of the FBG and $\Lambda$ is the grating period. Since both parameters vary with temperature and strain, the relative wavelength shift is governed by the thermo-optic effect, thermal expansion, and mechanical strain~\cite{Othonos1997,Kashyap2009}:
+\begin{equation}
+    \frac{\Delta \lambda_B}{\lambda_B} = (\alpha + \zeta) \Delta T + (1 - p_e) \epsilon_z,
+    \label{eq:fbg_coating_strain}
+\end{equation}
+where $\alpha$ and $p_e \approx 0.22$ are, respectively, the coefficient of linear thermal expansion and the effective photoelastic constant of the bare fiber (typically fused silica), $\zeta = (1/n_{\text{eff}})(\mathrm{d}n_{\text{eff}}/\mathrm{d}T)$ is the normalized thermo-optic coefficient, and $\epsilon_z$ is the longitudinal strain in the fiber core.
+
+At room temperature, the wavelength shift of a bare silica FBG is dominated by the thermo-optic effect $(\mathrm{d}n_{\text{eff}}/\mathrm{d}T \approx 8.6 \times 10^{-6}~\text{K}^{-1}$, with $\alpha \approx 0.5 \times 10^{-6}~\text{K}^{-1}$), corresponding to an intrinsic thermal sensitivity, $d\lambda_B/dT$, of approximately $10~\text{pm/K}$ at a typical wavelength of $1550~\text{nm}$. In cryogenic conditions ($77\text{--}93~\text{K}$ in this study), however, the thermo-optic coefficient drops by nearly an order of magnitude (down to $1.0 \times 10^{-6}~\text{K}^{-1}$) and the thermal expansion of silica becomes significantly smaller ($\alpha < 0.2 \times 10^{-6}~\text{K}^{-1}$), causing the sensitivity of bare silica gratings to drop below $1.5~\text{pm/K}$~\cite{Lupi2008,James2002,Rajan2013}.
+
+%... and the thermal expansion of silica becomes significantly smaller
+%($\alpha < 0.2 \times 10^{-6}~\text{K}^{-1}$), causing the sensitivity of bare
+%silica gratings to drop below $1.5~\text{pm/K}$~\cite{Lupi2008,James2002,Rajan2013}.
+%A direct measurement on an uncoated grating gives $0.35~\text{pm/K}$ at
+%$77~\text{K}$~\cite{James2002}, equivalent to about $0.4~\text{pm/K}$ at
+%$1550~\text{nm}$.
+
+To increase thermal sensitivity at cryogenic temperatures, the optical fiber is coated with a polymer that exhibits a higher thermal contraction ($\alpha_c$) than silica upon cooling. Under tension-free mounting, the axial strain comes from the differential thermal contraction between the polymer coating and the silica, $\epsilon_z = \eta \,(\alpha_c - \alpha)\Delta T$, where the strain-transfer efficiency $\eta$ is obtained from axial force equilibrium between the polymer coating and the fiber cladding~\cite{Lupi2008,Rajan2013}:
+\begin{equation}
+    \eta = \kappa \, \frac{E_c A_c}{E A + E_c A_c}
+         = \kappa \, \frac{E_c \beta}{E + E_c \beta},
+\label{eq:strain_transfer_diameter}
+\end{equation}
+where $\kappa \le 1$ accounts for the transfer of strain at the coating--cladding interface~\cite{Ansari1998}, $E_c$ and $E$ are the Young's moduli of the coating and the silica, respectively, and $A_c$ and $A$ are their cross-sectional areas. The cross-sectional area ratio, $\beta$, is  defined as: 
+\begin{equation}
+    \beta = \frac{A_c}{A} = \frac{D^2 - d^2}{d^2}, 
+    \label{eq:beta}
+\end{equation}
+where $d$ is the diameter of the silica cladding of the bare fiber and $D$ its outer diameter, including the polymer coating.
+
+In the cryogenic range of interest, $77\text{--}93~\text{K}$, the Bragg wavelength is expected to follow a linear response with temperature, $\lambda_B(T) = \lambda_0 + S \cdot (T - T_0)$, where $S$ is the thermal sensitivity:
+\begin{equation}
+    S = \frac{\mathrm{d}\lambda_B}{\mathrm{d}T} = \lambda_B \Big[ \alpha + \zeta + (1 - p_e)\,\eta\,(\alpha_c - \alpha) \Big].
+\label{eq:linear_sensitivity}
+\end{equation}
+
+\noindent
+Substituting Eq.~\ref{eq:strain_transfer_diameter} into Eq.~\ref{eq:linear_sensitivity}, the thermal sensitivity can be rewritten as a function of the cross-sectional area ratio $\beta$:
+\begin{equation}
+    S(\beta) = S_b + S_{\max} \, \frac{(E_c / E)\,\beta}{1 + (E_c / E)\,\beta},
+    \label{eq:sensitivity_vs_beta}
+\end{equation}
+where $S_b = \lambda_B (\alpha + \zeta)$ is the bare-fiber sensitivity ($\beta = 0$), and $S_{\max} = \lambda_B (1 - p_e)\,\kappa\,(\alpha_c - \alpha)$ represents the fiber sensitivity in the asymptotic limit of infinite coating thickness ($\beta \to \infty$). Because polymer coatings have thermal expansion coefficients much higher than silica at cryogenic temperatures (see Table~\ref{tab:material_cte}) and $\eta$ grows with $\beta$, increasing the coating thickness transfers more axial strain to the fiber and increases the thermal sensitivity.
+
+\begin{table*}[!t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4.5pt}
+    \caption{Thermal expansion coefficients and total contraction from $300~\text{K}$ to $77~\text{K}$ for the optical fiber materials.}
+    \label{tab:material_cte}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Material} & $\boldsymbol{\alpha_{300\,\text{K}}}$ & $\boldsymbol{\alpha_{77\,\text{K}}}$ & $\boldsymbol{-\Delta L/L}$ & \textbf{Description} \\
+                          & ($10^{-6}\,\text{K}^{-1}$)           & ($10^{-6}\,\text{K}^{-1}$)          & ($300\to 77\,\text{K}$)   &                      \\
+        \midrule
+        Fused silica        & $\sim 0.5$    & $< 0.2$   & $\sim 0.01\%$       & Fiber Core / Cladding~\cite{NIST_CryoMaterials} \\
+        Polyimide & $30$--$40$ & $12$--$20$ & $\sim 0.4$--$0.6\%$ & Polymer coating~\cite{NIST_CryoMaterials,Zhao2007} \\
+        PEEK                & $45$--$50$    & $20$--$30$ & $\sim 1.0$--$1.2\%$ & Thermoplastic coating~\cite{NIST_CryoMaterials} \\
+        Ormocer / Ormocer-T & $100$--$130$  & $25$--$40$ & $\sim 1.2$--$1.5\%$ & Hybrid polymer coating~\cite{Popall1998} \\
+        \bottomrule
+    \end{tabular}
+\end{table*}
+%-------------------------------------------------
+\subsection{FBGs and coatings tested}
+\label{subsec:fibers}
+
+For temperature sensing in cryogenic environments, FBG sensors must be coated with materials that meet two practical requirements. First, they should have a large linear thermal expansion coefficient to increase thermal sensitivity. Second, the coating must maintain strong adhesion to the silica fiber during cooling, avoiding cracking or delamination under thermal cycling between room and cryogenic temperatures. Under these requirements three different coating materials were selected (see Table~\ref{tab:material_cte}):
+\begin{itemize}
+    \item \textbf{Ormocer and Ormocer-T:} Hybrid organic--inorganic polymers (developed by Fraunhofer-ISC~\cite{Popall1998}) with strong adhesion to silica.
+    \item \textbf{Polyimide:} An aromatic polymer with low outgassing and high radiation tolerance, widely used in cryogenic and aerospace applications~\cite{Zhao2007}.
+    \item \textbf{PEEK:} Polyether ether ketone, a thermoplastic with high mechanical strength and thermal stability~\cite{NIST_CryoMaterials,Rajan2013}.
+\end{itemize}
+A total of seven fiber configurations incorporating these three coating materials were tested (see Table~\ref{tab:repeatability_summary}). All fibers feature a fused-silica core and cladding with a standard cladding diameter of $d = 125~\mu\text{m}$. 
+
+To study the effect of coating thickness, PEEK fibers were tested in both thin ($\sim 150\,\mu\text{m}$) and thick ($\sim 400 \,\mu\text{m}$) configurations, while the polyimide, Ormocer, and Ormocer-T fibers had thin coatings ($150\text{--}200\,\mu\text{m}$). Because the thickness of the coating can vary slightly along the fiber, its outer diameter $D$ was measured at least ten times in the vicinity of the FBGs using a micrometer with $1\,\mu\text{m}$ resolution. The mean and the standard deviation of these measurements are listed in Table~\ref{tab:repeatability_summary} along with the number and length of the FBGs for all the fibers tested. 
+
+%To study the effect of coating thickness, thick PEEK-coated fibers
+%($\sim 400\,\mu\text{m}$, with a polyimide layer underneath the PEEK) were
+%compared with thin-coated fibers ($150$--$200\,\mu\text{m}$) with polyimide,
+%Ormocer and Ormocer-T coatings. One of the polyimide fibers (POLY-2) carries
+%an additional PEEK layer only a few micrometres thick, and its grating was
+%inscribed with a femtosecond laser through the polyimide.
+
+% ==========================================
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Experimental Setup}
+% ==========================================
+The experimental setup used for the cryogenic characterization of the FBG sensors is shown in Fig.~\ref{fig:setup}. It consists of four main elements: the pressurized vessel, the gas handling line, the sensing assembly, and the data acquisition system.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/exp_setup.png} \\[0.4em]
+    \includegraphics[height=3.6cm]{figures/labeled-sensing.png}\hspace{0.01\textwidth}%
+    \includegraphics[height=3.6cm]{figures/labeled-varilla.png}\hspace{0.01\textwidth}%
+    \includegraphics[height=3.6cm]{figures/labeled-setup.png}
+    \vspace{0.2em}
+    \caption{Top: Schematic of the pressure-controlled cryogenic setup. Bottom: Photographs of the main components: (a) sensing assembly showing the test fiber wound around the 3D-printed cylinder directly over the two reference RTDs; (b) stainless steel insertion rod assembly, with the protective aluminum capsule covering the sensors at the bottom and the feedthrough flange at the top; (c) assembled vessel closed with all lateral and top ports connected to the pressure line, level diagnostics, and sensor wiring.}
+    \label{fig:setup}
+\end{figure}
+
+The sensing assembly consists of a 3D-printed cylindrical support ($50\,\text{mm}$ in height, $48\,\text{mm}$ in diameter, Fig.~\ref{fig:setup}(a)), where two calibrated reference RTDs are mounted in opposite slots; one serves as the primary temperature reference, while the second is used as an independent cross-check. The optical fiber is wound around the outer perimeter of the cylinder directly over the RTD locations, with the fiber end held gently by a PTFE clamp to prevent slipping. The assembly is housed inside a protective aluminum capsule ($120\,\text{mm}$ in height, $50\,\text{mm}$ inner diameter) designed to ensure slow cooldown and warmup, as described in~\cite{RTDs_paper}.
+
+The capsule is mounted at the bottom of a long stainless steel insertion rod that guides the internal optical patch cord and the RTD wiring to the top flange (Fig.~\ref{fig:setup}(b)). The entire assembly is inserted into a vacuum-tight vessel (150\,mm diameter, 340\,mm height) partially insulated with polyethylene foam and equipped with ports at two levels (Fig.~\ref{fig:setup}(c)). The lower neck has two lateral CF-63 ports. One connects to the pressure line, equipped with a digital pressure transducer read out by an Arduino board, a 5~bar relief valve, and a needle valve to regulate the vessel pressure. The opposite port provides the electrical feedthrough for an internal RTD-based level meter, with sensors at 50, 155, 250, and 338\,mm from the bottom of the inner volume. The upper CF-40 cross has lateral flanges with hermetic feedthroughs for up to two optical fibers connected to the interrogator, and electrical feedthroughs for the reference RTDs.
+
+The data acquisition system consists of two independent modules, one for reading out the optical fibers and one for the RTDs, which are synchronized using their recorded timestamps. The FBG sensors were read out with a FAZT I4-16 optical interrogator (Femto Sensing International)~\cite{FemtoSenseManual}. The instrument provides 16 optical channels and supports up to 30 FBG sensors per channel, with a wavelength range of 1529--1568.2~nm, a wavelength resolution of $30~\text{fm}$, and an absolute accuracy below $1~\text{pm}$. The interrogator alternates between two orthogonal polarization states at a sweep rate of $250~\text{Hz}$, giving an effective sampling rate of $125~\text{Hz}$  per polarization.
+
+The RTD readout system supplies a 1~mA excitation current and multiplexes signals from up to 24 channels, recording one measurement every $2~\text{s}$. Voltages are measured using a National Instruments CompactRIO-FPGA with a 24-bit NI-9238 analog input module, and resistance values are converted to temperature using the Callendar--Van Dusen equation. The performance of this system was evaluated in~\cite{RTDs_paper}, showing sub-millikelvin precision.
+
+\subsection{Operating protocol}
+\label{subsec:protocol}
+
+Because FBGs respond to both temperature and mechanical strain (Eq.~\ref{eq:fbg_coating_strain}), three measures are taken to avoid unwanted strain effects on the temperature measurements: first, the fiber is wound gently and without axial tension around the 3D-printed cylindrical support, so it can contract freely during cooldown; second, placing the assembly inside the aluminum capsule shields the fiber from boiling turbulence and keeps liquid convection around the sensors to a minimum, minimizing strain variations; and third, residual birefringence from fiber bending and thermal contraction is canceled by averaging the two orthogonal polarizations~\cite{Wagreich1996}.
+
+The temperature of the liquid bath is varied between $77$ and $93~\text{K}$ using the relation between the vessel pressure and the boiling temperature of liquid nitrogen. 
+To evaluate the impact of residual strain variation, the resilience against thermal cycling, and the systematic errors associated with the measurement procedure, three independent runs were performed for each fiber configuration following five steps:
+
+\begin{enumerate}
+    \item \textbf{Cooling and filling:} A sufficient amount of liquid nitrogen is transferred into the vessel to initiate cooldown. The vessel is left open for about 40 minutes to allow the walls to cool down and the initial boiling to subside. Once boiling stops, the vessel is refilled to the operating level.
+    
+    \item \textbf{Capsule insertion and cooldown:} The sensing capsule is lowered into the vessel in stages using spacers, keeping its top opening above the liquid surface until the reference RTDs cool below $85~\text{K}$ to prevent thermal shock. Once pre-cooled, the capsule is lowered near the bottom of the vessel so that it is completely submerged.
+    
+    \item \textbf{Vessel sealing:} The top CF-40 flange is sealed with an OFHC copper gasket, tightened in three torque steps (8, 12, and $14~\text{N}\cdot\text{m}$), and the fibers and RTDs are connected to the readout systems.
+    
+    \item \textbf{High-pressure stabilization:} With the exhaust needle valve closed, nitrogen boil-off raises the vessel pressure to $3$--$4~\text{bar}$. The vessel is kept closed for $1.0$--$1.5~\text{hours}$ as ambient heat warms the liquid until the sensors reach a stable temperature plateau at $90$--$93~\text{K}$. This defines a stationary period of $15$--$20~\text{minutes}$ duration, where transient boiling subsides and the bath temperature stabilizes.
+    \item \textbf{Stepped depressurization:} The pressure is then released in steps of $0.3$--$0.5~\text{bar}$ down to atmospheric pressure using the manual needle valve. After each adjustment, the pressure is held constant for $15$--$20~\text{minutes}$ so that boiling subsides and thermodynamic equilibrium is reached at each new saturation temperature.
+\end{enumerate}
+
+To verify that the bath reached liquid--vapor equilibrium during the plateaus, we compared the measured pressure and temperature with the saturation curve of nitrogen. Fig.~\ref{fig:n2_saturation_with_data} shows the pressure and temperature pairs measured across the plateaus of all cooldown runs, along with the NIST reference saturation curve~\cite{Lemmon2025NIST,Edejer1967} and an empirical Antoine fit. The fit parameters and residual metrics are reported in the figure. The close agreement confirms that the liquid nitrogen remains in thermodynamic equilibrium across all plateaus.
+
+\begin{figure}[htpb]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/n2_saturation_all_fibers2.png}
+    \caption{Measured absolute pressure $P_{\text{abs}}$ in the vessel versus reference temperature $T_{\text{RTD}}$ across 124 plateaus. The NIST nitrogen saturation curve~\cite{Lemmon2025NIST,Edejer1967} (dashed black line) and the empirical Antoine fit (solid red line) are also shown.}
+    \label{fig:n2_saturation_with_data}
+\end{figure}
+
+\subsection{Data analysis}
+\label{subsec:analysis}
+
+As noted above, the wavelengths of the two orthogonal polarization states provided by the interrogator are averaged to cancel residual birefringence~\cite{Wagreich1996}. The resulting $125~\text{Hz}$ optical trace and the time-aligned RTD response (one sample every $2~\text{s}$) are shown in the top panel of Fig.~\ref{fig:data_workflow} for a representative run (PEEK-4, Sensor~1, Run~1). Within each pressure step, the most stable region—well away from the start and end edges corresponding to valve transitions—is selected as a plateau. A linear least-squares fit based on Eq.~\eqref{eq:linear_sensitivity} is then applied to the resulting plateau averages $(\bar{T}, \bar{\lambda}_B)$ to extract the thermal sensitivity $S$. This fit is shown in the bottom panel of Fig.~\ref{fig:data_workflow}, demonstrating excellent linearity with $R^2 = 0.99999$. 
+
+The same procedure is applied to all runs, with a few caveats. Because the pressure was regulated manually with a needle valve rather than through automated control, not all runs contain the same number of plateaus, ranging from 5 to 9. Plateau durations also vary across runs, although all plateaus within a given run are selected to have nearly equal length. 
+
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/workflow_diagram.pdf}
+    \caption{\textbf{Top:} Temperature ($T_{\text{RTD}}$) and Bragg wavelength ($\lambda_B$) time series across seven plateaus (P1--P7, shaded bands) between $77$ and $93~\text{K}$ for PEEK-4, Sensor~1, Run~1. \textbf{Bottom:} Linear least-squares fit across the plateau averages $(\bar{T}, \bar{\lambda}_B)$, with $R^2 = 0.99999$.
+}
+    \label{fig:data_workflow}
+\end{figure}
+
+\section{Results and discussion}
+% ==========================================
+\label{sec:results}
+\subsection{Thermal sensitivity of different fiber configurations}
+\label{subsec:sensitivity_results}
+
+\begin{table*}[!h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{5.8pt}
+    \caption{Specifications, thermal sensitivity, cycling repeatability, and response uniformity of all tested fiber configurations over three independent experimental runs ($n = 3$). All fibers share a common silica cladding diameter of $d = 125\,\mu\text{m}$, with the measured outer diameters $D$ ordered from largest to smallest.}
+    \label{tab:repeatability_summary}
+    \begin{tabular}{lllcccccc}
+        \toprule
+        \textbf{Fiber ID} & \textbf{Coating} & \textbf{Supplier} & \textbf{Outer Diameter ($D$)} & \textbf{\# FBGs} & \textbf{FBG Length} & \textbf{Mean Sens.} & \textbf{Worst Repeat.} & \textbf{Uniformity} \\
+                          &                  &                   & ($\mu\text{m}$)               &                  & (mm)                & (pm/K)              & (\%)                 & (\%)                \\
+        \midrule
+        PEEK-1  & PEEK      & ENGIONIC & $434 \pm 2$ & 1 & 5  & $20.6 \pm 0.1$   & 0.9 & --- \\
+        PEEK-2  & PEEK      & ENGIONIC & $409 \pm 6$ & 3 & 5  & $19.6 \pm 0.4$   & 8.4 & 3.4 \\
+        PEEK-4  & PEEK      & ENGIONIC & $390 \pm 6$ & 2 & 5  & $18.9 \pm 0.3$   & 2.7 & 5.0 \\
+        ORMO-1  & Ormocer   & FBGS     & $195 \pm 1$ & 4 & 8  & $7.19 \pm 0.03$  & 2.6 & 0.9 \\
+        ORMOT-1 & Ormocer-T & FBGS     & $157 \pm 3$ & 4 & 10 & $4.71 \pm 0.02$  & 1.5 & 1.1 \\
+        PEEK-3  & PEEK      & ENGIONIC & $155 \pm 1$ & 1 & 5  & $3.09 \pm 0.02$  & 0.9 & --- \\
+        POLY-1  & Polyimide & ENGIONIC & $154 \pm 1$ & 2 & 9  & $3.64 \pm 0.02$  & 1.9 & 0.2 \\
+        %POLY-2 & Polyimide + thin PEEK & ENGIONIC & $155 \pm 1$ & 1 & 5 & $3.09 \pm 0.02$ & 0.9 & --- \\
+        \bottomrule
+    \end{tabular}
+\end{table*}
+
+%The thermal sensitivity $S$ of each FBG sensor was characterized across the boiling temperature range of liquid nitrogen ($77$--$93~\text{K}$) using the linear fit method described in Sec.~\ref{subsec:analysis}. 
+%To check the stability of the calibration under repeated thermal cycling, the fibers were tested across 
+
+As described in Sec.~\ref{subsec:protocol}, the thermal sensitivity of each fiber configuration was evaluated in three independent runs, conducted under similar cooldown and depressurization conditions on separate days. Fig.~\ref{fig:peek4_repeatability} shows the sensitivities measured for the dual-sensor PEEK-4 fiber in all three runs. Sensor~1 yields a mean sensitivity of $18.2 \pm 0.5~\text{pm/K}$, where the uncertainty corresponds to the run-to-run standard deviation, representing a repeatability of 2.7\%. Sensor~2 exhibits a consistently higher sensitivity across all cycles, with a mean of $19.6 \pm 0.4~\text{pm/K}$. Averaging over all gratings and thermal cycles yields an overall representative sensitivity of $18.9 \pm 0.3~\text{pm/K}$ for this fiber configuration, with the uncertainty given as the standard error of the mean. Sensor-to-sensor sensitivity variations along the fiber are quantified by the response uniformity, defined as the relative standard deviation of the sensitivities among all sensors, yielding a value of 5.0\% for PEEK-4. This variation likely accounts for local differences in coating thickness as well as intrinsic differences between the FBGs themselves.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig2_peek4_repeatability.pdf}
+    \caption{Thermal sensitivity of the dual-sensor PEEK-4 fiber measured across three independent runs under similar cooldown and depressurization conditions. 
+    %Markers show the sensitivity for Sensor~1 (circles) and Sensor~2 (squares), with vertical error bars indicating the individual linear fit uncertainties.
+    }
+    \label{fig:peek4_repeatability}
+\end{figure}
+
+%Table~\ref{tab:repeatability_summary} summarizes the results of the thermal sensitivity studies for all tested fiber configurations, giving the mean fiber sensitivity and the response uniformity. The worst repeatability across all sensors in the same fiber is below 4\% for all fibers, showing that the calibration is reproducible under repeated thermal cycles, with residual strain effects under control.
+
+Table~\ref{tab:repeatability_summary} summarizes the results of the thermal sensitivity studies for all tested fiber configurations, giving the mean fiber sensitivity, the worst single-sensor repeatability, and the response uniformity. The worst repeatability across all sensors in the same fiber is below 3\% for all configurations except PEEK-2, where one grating (Sensor~3) exhibited a higher response during its first cooldown cycle due to initial mechanical settling (yielding 8.4\%, while the other two gratings remained within 3.0\%). Overall, these results show that the calibration is reproducible under repeated thermal cycles, with residual strain effects under control.
+
+%The sensitivities in Table~\ref{tab:repeatability_summary} follow the dependence on coating thickness and material properties predicted by Eq.~\ref{eq:linear_sensitivity}. Comparing the PEEK fibers highlights the dominant role of coating thickness: thin PEEK-3 has a sensitivity of only $\simeq 3~\text{pm/K}$, while the $\sim 2.5\text{--}3$ times thicker PEEK fibers exhibit an increase of their sensitivity by roughly a factor of six ($\simeq 20~\text{pm/K}$). Within the thick PEEK group, the sensitivity also increases with the outer diameter.
+
+%The thinner fibers, which share a similar outer diameter ($154\text{--}157\,\mu\text{m}$), exhibit sensitivities of $3\text{--}5~\text{pm/K}$, whereas the slightly thicker ORMO-1 ($195\,\mu\text{m}$) shows an appreciably higher sensitivity of $7.19~\text{pm/K}$. Comparing ORMO-1 (Ormocer) and ORMOT-1 (Ormocer-T) is particularly revealing: when accounting for cross-sectional area, Ormocer-T emerges as the material with the higher response per unit thickness. Specifically, although the cross-sectional area of ORMO-1 is a factor of 2.6 larger, its sensitivity is only a factor of 1.5 higher. This effect can be attributed to differences in polymer properties ($E_c$, $\alpha_c$) and strain transfer efficiency ($\kappa$)~\cite{Popall1998,Zhao2007}.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig_sensitivity_vs_area_ratio.pdf}
+    \caption{Thermal sensitivity $S$ at cryogenic temperatures ($77\text{--}93~\text{K}$) as a function of the coating-to-cladding cross-sectional area ratio $\beta = (D^2 - d^2)/d^2$ (bottom axis) and outer diameter $D$ for $d = 125\,\mu\text{m}$ (top axis) for all tested fiber configurations. Horizontal and vertical error bars represent the standard deviation ($\pm 1\sigma$) of the outer diameter measurements and of the sensitivities across all gratings and runs, respectively. The dashed curve represents the fit of Eq.~\ref{eq:sensitivity_vs_beta} to the four PEEK fibers.}
+    \label{fig:sensitivity_vs_area}
+\end{figure}
+
+Fig.~\ref{fig:sensitivity_vs_area} shows the thermal sensitivity as a function of the cross-sectional area ratio $\beta$ (lower axis) and outer diameter $D$ (upper axis) for all tested fibers. The experimental sensitivities of the four PEEK fibers are fitted to the analytical model of Eq.~\ref{eq:sensitivity_vs_beta}, leaving $S_b$, $S_{\max}$, and $E_c/E$ as free parameters. The fit yields a baseline bare-fiber sensitivity of $S_b = 0.5 \pm 1.6~\text{pm/K}$, an asymptotic PEEK coating sensitivity of $S_{\max} = 31 \pm 8~\text{pm/K}$, and a Young's modulus ratio of $E_c/E = 0.17 \pm 0.16$. This corresponds to $E_c \approx 12 \pm 11~\text{GPa}$ when using $E \approx 72~\text{GPa}$~\cite{NIST_CryoMaterials}, compatible within the large fit uncertainty with the value reported in the literature ($5.3~\text{GPa}$)~\cite{Wang2025PEEK}. Because only four PEEK thicknesses are available---three of them clustered in the thick-coating regime---this parameter remains weakly constrained and should be interpreted as an effective value within the model; its precise determination is beyond the scope of this work.
+
+%Fig.~\ref{fig:sensitivity_vs_area} shows the thermal sensitivity as a function
+%of the cross-sectional area ratio $\beta$ (lower axis) and outer diameter $D$
+%(upper axis) for all tested fibers. The sensitivities of the three thick PEEK
+%fibers are fitted to Eq.~\ref{eq:sensitivity_vs_beta}, with $S_b$ fixed to
+%$0.4~\text{pm/K}$~\cite{James2002} and $S_{\max}$ and $E_c/E$ as free
+%parameters. The fit yields $S_{\max} = 31 \pm 3~\text{pm/K}$ and
+%$E_c/E = 0.17 \pm 0.05$, corresponding to $E_c = 12 \pm 3~\text{GPa}$ for
+%$E \approx 72~\text{GPa}$~\cite{NIST_CryoMaterials}. This value exceeds the
+%one reported in the literature ($5.3~\text{GPa}$)~\cite{Wang2025PEEK}. Since
+%the two parameters are strongly anticorrelated and the three fibers span a
+%narrow range of $\beta$, $E_c$ should be interpreted as an effective value
+%within the model.
+
+As predicted by Eq.~\ref{eq:sensitivity_vs_beta}, the thermal sensitivity saturates with increasing coating thickness: thick PEEK fibers ($\beta \approx 8.7\text{--}11.1$) operate in the asymptotic plateau regime where additional coating gradually transfers less strain to the core. In contrast, in the thin-coating regime ($\beta \lesssim 1.5$), the Ormocer, Ormocer-T, and polyimide fibers lie slightly above the PEEK curve, indicating a higher sensitivity per unit thickness at comparable dimensions. However, manufacturing and testing thicker coatings of these materials would be required to determine their asymptotic saturation limit ($S_{\max}$).
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig_noise_reduction_benchmark.pdf}
+    \caption{Noise reduction and temperature tracking for PEEK-4 Sensor~1 at $T \approx 83.5~\text{K}$ (Run~1, plateau P5): (top) relative temperature variations ($T - \bar{T}$) obtained from the raw $125~\text{Hz}$ FBG measurement, the $1~\text{s}$ moving-averaged FBG trace, and the reference RTD measurement, along with their linear drift fits (dotted lines) used to evaluate the residual noise ($\mathrm{RMS}_{\mathrm{fit}}$) of each channel; (bottom) direct point-to-point temperature difference $\Delta T = T_{\mathrm{FBG}} - T_{\mathrm{RTD}}$, with the shaded band showing $\pm 1\,\mathrm{RMS}$ ($\mathrm{RMS} = 2.5~\text{mK}$).}
+    \label{fig:noise_reduction_benchmark}
+\end{figure}
+
+% =====================================================================
+\subsection{Thermal resolution and dynamic tracking of small temperature variations}
+\label{subsec:sub20mk_tracking}
+% ====================================================================
+
+The smallest temperature change a sensor can resolve depends on its sensitivity $S$, the interrogator noise, the averaging time, and how closely the fiber tracks the bath temperature. To characterize the intrinsic FBG thermal resolution, a plateau exhibiting small temperature fluctuations is selected, over which the slow thermal drift can be approximated by a linear function. The FBG wavelength shift is converted to temperature variation using the calibrated sensitivity ($\Delta T = \Delta \lambda_B / S$) and time-shifted by a constant delay of $\Delta t_{\mathrm{lag}} = 10.5~\text{s}$, which accounts for the different thermal inertias of both sensing technologies, electronics readout delays, and any residual synchronization offset between the FBG and the RTD. This global offset is determined independently from the cross-correlation of the two signals during the pressure-step transitions and is held fixed across all plateaus. Owing to the slow thermal evolution within the plateaus, varying $\Delta t_{\mathrm{lag}}$ between $8$ and $12~\text{s}$ changes the results below by less than $0.1~\text{mK}$.
+
+
+Since we are only concerned with relative temperature variations rather than absolute temperature determination, the mean of each plateau is subtracted from both sensors to center the traces at $0~\text{mK}$. The residual RMS with respect to the linear trend provides an estimate of the short-term measurement fluctuations ($\sigma_{\mathrm{total}}$), which comprise both instrumental noise---i.e., the intrinsic resolution ($\sigma_{\mathrm{resol}}$)---and actual bath temperature fluctuations ($\sigma_{\mathrm{bath}}$) not captured by the linear model, such that $\sigma_{\mathrm{total}}^2 = \sigma_{\mathrm{resol}}^2 + \sigma_{\mathrm{bath}}^2$. As shown in Fig.~\ref{fig:noise_reduction_benchmark}, the $1~\text{s}$ moving-average filter reduces the short-term fluctuations of the FBG temperature measurement from $10.8~\text{mK}$ (unfiltered) to an RMS of $1.8~\text{mK}$. This value is slightly higher than that obtained for the reference RTD ($1.1~\text{mK}$), which is expected to exhibit a better intrinsic resolution~\cite{RTDs_paper}.
+
+The direct point-to-point comparison between the FBG and RTD measurements yields an RMS difference of $2.5~\text{mK}$. This is slightly higher than the quadrature sum of the individual linear-fit residuals ($2.1~\text{mK}$), indicating additional differential fluctuations between the RTD and FBG sensors due to their slightly different positions within the sensing capsule. 
+
+To evaluate thermal tracking under more abrupt yet still small temperature variations, all 20 plateaus from the three runs of PEEK-4 Sensor~1 were compared point-to-point against the reference RTD. This comparison is shown in Fig.~\ref{fig:peek4_all_plateaus_grid}, where panels are grouped by run (rows) and ordered from $92.5~\text{K}$ down to $77.1~\text{K}$ (columns). Both in flat plateaus (variations within $5~\text{mK}$) and in steps with larger temperature drifts ($20\text{--}100~\text{mK}$), the FBG closely follows the RTD measurements. Fig.~\ref{fig:peek4_rms_histogram} shows the histogram of the point-to-point RMS values for all 20 plateaus of PEEK-4, alongside the 18 plateaus of PEEK-3. For PEEK-4, the vast majority of plateaus exhibit an RMS below $5~\text{mK}$, with three clear outliers corresponding to steps near atmospheric pressure, where manual valve adjustments induced stronger boiling in the bath. Because these outliers stem from manual pressure regulation rather than FBG design or interrogator performance, they can be avoided with automated pressure control. Excluding these three outliers, the mean RMS is $3.1~\text{mK}$ ($4.5~\text{mK}$ across all 20 plateaus).
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/peek4_s0_all_plateaus_3rows_rtd7.pdf}
+    \caption{Temperature comparison between PEEK-4 Sensor~1 ($\Delta T_{\mathrm{FBG}}$, dashed red) and the reference RTD ($\Delta T_{\mathrm{RTD}}$, solid blue) across all 20 plateaus of Runs~1--3, grouped by run (rows) and ordered by saturation temperature (columns). A constant time shift of $\Delta t_{\mathrm{lag}} = 10.5~\text{s}$ is applied. Each panel header indicates the plateau identifier, mean temperature $\bar{T}$, and point-to-point RMS difference $\mathrm{RMS}(T_{\mathrm{FBG}} - T_{\mathrm{RTD}})$.}
+    \label{fig:peek4_all_plateaus_grid}
+\end{figure*}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/peek4_vs_peek3_rms_histogram_overlaid.pdf}
+    \caption{Histogram of the point-to-point difference $\mathrm{RMS}(T_{\mathrm{FBG}} - T_{\mathrm{RTD}})$ across all 20 plateaus of PEEK-4 Sensor~1 and all 18 plateaus of PEEK-3 over three independent runs.}
+    \label{fig:peek4_rms_histogram}
+\end{figure}
+
+All fiber configurations with thinner coatings ($D \le 200~\mu\text{m}$) exhibit a mean RMS slightly below $10~\text{mK}$; for instance, PEEK-3 yields a mean RMS of $8.5~\text{mK}$ (Fig.~\ref{fig:peek4_rms_histogram}). A semi-quantitative noise decomposition can be constructed from the $\sigma_{\mathrm{total}}$ measurements of both PEEK fibers, as summarized in Table~\ref{tab:thermal_resolution}. Since the intrinsic resolution is expected to scale as $1/S$---a factor of $5.9$ in this case---, assuming comparable bath fluctuations across both sets of runs ($\sigma_{\mathrm{bath}} \simeq 2.8~\text{mK}$) yields an intrinsic resolution of $\sigma_{\mathrm{resol}} \simeq 1.4~\text{mK}$ for the thick-coated PEEK-4 fiber ($1.36~\text{mK}$ in the table to ensure numerical consistency).
+
+Applying this value to the linear-regime RTD--FBG comparison ($\sigma_{\mathrm{total}} = 2.5~\text{mK}$) implies a lower differential bath fluctuation of $\sigma_{\mathrm{bath}} \simeq 2.1~\text{mK}$, as expected since this plateau was specifically selected for its thermal stability. Finally, substituting these resolution estimates into the individual comparisons of the RTD and FBG traces against the linear drift model yields consistent bath fluctuations of $\sigma_{\mathrm{bath}} = 1.1\text{--}1.2~\text{mK}$ and an intrinsic resolution of $0.3~\text{mK}$ for the reference RTD, in agreement with~\cite{RTDs_paper}.
+
+To conclude, Table~\ref{tab:thermal_resolution} provides a coherent summary of all results in this section, yielding an intrinsic thermal resolution of $1.4~\text{mK}$ for the PEEK-4 fiber.
+
+\begin{table}[!h]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4.5pt}
+    \caption{Quadrature decomposition of the RMS residual contributions (in mK), $\sigma_{\mathrm{total}}^2 = (\sigma_{\mathrm{resol}}^{\mathrm{RTD}})^2 + (\sigma_{\mathrm{resol}}^{\mathrm{FBG}})^2 + \sigma_{\mathrm{bath}}^2$, for the linear regime and the full plateau dataset. The ratio of FBG intrinsic resolutions between PEEK-3 and PEEK-4 (Sensor~1) is fixed at $5.9$, corresponding to the inverse ratio of their thermal sensitivities ($18.2 / 3.09$).}
+
+    \label{tab:thermal_resolution}
+    \begin{tabular}{lcccc}
+        \toprule        
+        \textbf{Configuration} & 
+        $\boldsymbol{\sigma_{\mathrm{resol}}^{\mathrm{RTD}}}$&         
+        $\boldsymbol{\sigma_{\mathrm{resol}}^{\mathrm{FBG}}}$& $\boldsymbol{\sigma_{\mathrm{bath}}}$ & $\boldsymbol{\sigma_{\mathrm{total}}}$\\
+        \midrule
+        \multicolumn{5}{l}{\textit{All plateaus (excluding outliers)}} \\    
+        RTD--(PEEK-4)  & 0.3   &  1.36   & 2.8 & 3.1     \\ 
+        RTD--(PEEK-3)  & 0.3   &  8.0    & 2.8 & 8.5     \\ 
+        \midrule
+        \multicolumn{5}{l}{\textit{Linear regime}} \\
+        RTD--(PEEK-4)  & 0.3   &  1.36  & 2.1  & 2.5     \\                      
+        \midrule
+        \multicolumn{5}{l}{\textit{Linear regime (comparison with linear drift)}} \\        
+        PEEK-4         & ---    &  1.36   & 1.2  & 1.8     \\
+        RTD            & 0.3  &   ---     & 1.1  & 1.1     \\          
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+% =====================================================================
+
+This work presents the characterization of Fiber Bragg Grating (FBG) sensors for high-resolution thermometry at cryogenic temperatures. The sensors were tested in a liquid-nitrogen bath whose temperature was controlled by manually regulating its vapor pressure. Measurements were performed at stable temperature plateaus, where the bath and the reference sensor were close to thermal equilibrium. Throughout the $77\text{--}93~\text{K}$ range, the FBG sensors exhibited a linear response that proved reproducible across repeated cooldown cycles.
+ 
+Comparing coatings of different polymers and thicknesses demonstrates that, at cryogenic temperatures, sensor sensitivity is governed by the strain transferred from the coating to the silica fiber due to their thermal expansion mismatch. Among all tested configurations, coating thickness is the dominant parameter: increasing the outer diameter from $\sim 150~\mu\text{m}$ to $\sim 400~\mu\text{m}$ for PEEK enhances the thermal response roughly sixfold, reaching $S \simeq 20~\text{pm/K}$. This result enables millikelvin-level thermometry, as proven experimentally by our small-variation tracking measurements, which achieve an intrinsic resolution of $1.4~\text{mK}$ for the thick PEEK fibers after suppressing interrogator noise with a $1~\text{s}$ moving-average filter.
+
+%Paired with a sufficiently low-noise optical interrogator, this enables millikelvin-level thermometry: at $20~\text{pm/K}$, a nominal wavelength resolution of $30~\text{fm}$ corresponds to a temperature-equivalent uncertainty of $1.5~\text{mK}$. This performance is experimentally validated by our small-variation tracking measurements, achieving an intrinsic resolution of $1.4~\text{mK}$ for the thick PEEK fibers after suppressing interrogator noise with a $1~\text{s}$ moving-average filter.
+
+Only a limited material comparison could be performed due to the unavailability of thick coatings for polymers other than PEEK. Nevertheless, the measured sensitivities of all seven analyzed fibers were compared against a three-parameter analytical model governed by the bare-fiber and asymptotic sensitivities, as well as the coating-to-cladding Young's modulus ratio. Fitting this model to the four PEEK configurations yields an asymptotic PEEK sensitivity of $31~\text{pm/K}$.  
+%and a Young's modulus of $11 \pm 3~\text{GPa}$, though samples with intermediate thicknesses would be needed to confirm these values. 
+Among the fibers with thinner coatings ($D \le 200\,\mu\text{m}$), Ormocer-T exhibited a higher sensitivity—lying above the PEEK model curve—although additional samples of this material are required to confirm this trend.
+
+Future work will focus on analyzing additional samples of Ormocer, Ormocer-T, and polyimide coatings, with special emphasis on characterizing their asymptotic thermal sensitivity compared to PEEK. From an experimental standpoint, we plan to upgrade the manual pressure control to an automated pneumatic regulation system to standardize temperature plateau steps. 
+
+
+% % =====================================================================
+% \section*{CRediT authorship contribution statement}
+% % =====================================================================
+% \textbf{V.~Garc\'ia:} Conceptualization, Methodology, Software, Formal analysis, Investigation, Data Curation, Writing - Original Draft, Visualization. 
+% \textbf{J.~\'Alvarez:} Methodology, Resources. 
+% \textbf{S.~Ben\'itez:} Methodology, Investigation, Writing - Review \& Editing. 
+% \textbf{J.~Cap\'o:} Methodology, Validation, Formal analysis, Writing - Review \& Editing. 
+% \textbf{A.~Cervera-Villanueva:} Conceptualization, Supervision, Funding acquisition, Writing - Review \& Editing. 
+% \textbf{J.~Soto-Ot\'on:} Conceptualization, Methodology, Software, Investigation, Data Curation, Supervision. 
+% \textbf{S.~Teruel-Pardo:} Methodology, Resources. 
+% \textbf{N.~Yahlali:} Conceptualization, Supervision, Funding acquisition, Writing - Review \& Editing.
+
+% =====================================================================
+\section*{Declaration of competing interest}
+% =====================================================================
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+% =====================================================================
+\section*{Acknowledgments}
+% =====================================================================
+This work was supported by the Spanish \textit{Ministerio de Ciencia, Innovaci\'on y Universidades} (MICIU), the \textit{Agencia Estatal de Investigaci\'on} (AEI) under grant agreement No.~PID2023-147949NB-C52 / 10.13039/501100011033, and co-funded by the European Union (FEDER). Additionally, the authors acknowledge financial support from the \textit{Ministerio de Ciencia e Innovaci\'on} (MICIN) with funding from the European Union NextGenerationEU (PRTR-C17.I01) and the Generalitat Valenciana under project IFIC-NuCryo, ASFAE/2022/028. J.~Soto-Ot\'on acknowledges support from grant JDC2023-051298-I funded by MICIU/AEI/10.13039/501100011033 and by ESF+.
+
+The authors also thank FBGS and Engionic companies for providing the optical fibers over the past years and for useful discussions, which were essential for this work.
+
+% =========================
+% References
+% =======================================
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

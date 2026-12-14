@@ -1,0 +1,678 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{hyperref}
+
+\title{%Thermal Sensitivity and Repeatability Study of Coated FBG Sensors in a Cryogenic Pressure-Based Setup
+R\&D on milikelvin-precision temperature sensing with FBG fibers}
+
+
+\author{Jesús Álvarez, Sara Benítez, Jordi Capó, Anselmo Cervera,\\ Victoria García, Nadia Yahlali, Simón Teruel,  \\ \textit{IFIC - CSIC - Universitat de València}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+
+\begin{abstract}
+    % Outline of the abstract
+    \begin{itemize}
+    \item Brief context on Fiber Bragg Gratings (FBGs) for temperature measurement.
+ \ Objective: Evaluate the thermal sensitivity and repeatability of differently coated fibers.
+        \item Method: Cryogenic pressure-based setup using liquid nitrogen.
+        \item Key findings to be added... \\
+    \end{itemize}
+
+    The Deep Underground Neutrino Experiment (DUNE) requires extreme thermal stability within its Liquid Argon (LAr) cryostats... Specifically, temperature gradients must be maintained below 20 mK to stabilize the electron drift velocity in the LArTPC. In this work, we present a thermal sensitivity repeatability study of Fiber Bragg Grating (FBG) sensors conducted in a cryogenic pressure-based nitrogen setup. Our results demonstrate the reliability of different coated FBG sensors...
+
+\end{abstract}
+
+% ==========================================
+\section{Introduction}
+% ==========================================
+
+\subsection{Context: DUNE and Liquid Argon Cryogenics}
+
+%\subsection{RTD sensors (PT-103)}
+%Definir las características 
+
+%------------------------------------------------------
+\subsection{Optical Fibers and FBGs}
+\begin{itemize}
+    \item Overview of optical fibers as sensors.
+    \item Principles of Fiber Bragg Gratings (FBGs).
+    \item The Bragg condition formula:
+    \begin{equation}
+        \lambda_B = 2 n_{\text{eff}} \Lambda
+    \end{equation}
+    where $\lambda_B$ is the Bragg wavelength, $n_{\text{eff}}$ is the effective refractive index, and $\Lambda$ is the grating period \cite{Othonos1997}.
+    \item Explanation of how temperature and strain affect the Bragg wavelength:
+    \begin{equation}
+    \label{eq:strain_temp}
+        \frac{\Delta \lambda_B}{\lambda_B} = (1 - P_e)\varepsilon + (\alpha + \xi)\Delta T
+    \end{equation}
+    where $P_e$ is the photo-elastic coefficient, $\varepsilon$ is strain, $\alpha$ is the thermal expansion coefficient, and $\xi$ is the thermo-optic coefficient \cite{Rao1997}.
+\end{itemize}
+
+Optical fiber sensors are immune to electromagnetic interference, require no electrical power at the sensing point and allow many sensing points to be multiplexed on a single fiber. These properties make them attractive for instrumenting large cryogenic volumes, where cabling and feedthroughs must be minimized~\cite{Othonos1997,Rao1997,Kashyap2009}. The fiber Bragg grating (FBG) is the most widely used point sensor of this kind. It consists of a periodic modulation of the refractive index of the fiber core, a few millimeters long, that reflects a narrow band centered at the Bragg wavelength
+\begin{equation}
+  \lambda_B = 2\,n_{\mathrm{eff}}\,\Lambda ,
+  \label{eq:bragg}
+\end{equation}
+where $n_{\mathrm{eff}}$ is the effective refractive index of the guided mode and $\Lambda$ the grating period~\cite{Othonos1997}. Since the observable is encoded in wavelength rather than in intensity, the response is insensitive to source fluctuations and to bending or connector losses~\cite{Gupta1996}.
+
+Any perturbation of $n_{\mathrm{eff}}$ or $\Lambda$ shifts $\lambda_B$. To first order, for an axial strain $\varepsilon$ and a temperature change $\Delta T$,
+\begin{equation}
+  \frac{\Delta\lambda_B}{\lambda_B} = (1-p_e)\,\varepsilon
+  + \left(\alpha_f + \xi\right)\Delta T ,
+  \label{eq:strain_temp}
+\end{equation}
+where $p_e \simeq 0.22$ is the effective photo-elastic coefficient, $\alpha_f$ the coefficient of thermal expansion (CTE) of silica and $\xi = n_{\mathrm{eff}}^{-1}\,\mathrm{d}n_{\mathrm{eff}}/\mathrm{d}T$ the thermo-optic coefficient~\cite{Rao1997}. At room temperature the thermo-optic term dominates: for synthetic silica at 1.55~$\mu$m, $\mathrm{d}n/\mathrm{d}T \simeq 8.2\times10^{-6}$~K$^{-1}$, whereas $\alpha_f \simeq 0.5\times10^{-6}$~K$^{-1}$~\cite{Rego2023}. A bare grating at 1550~nm therefore responds with 8--12~pm/K~\cite{Mizunami2001,James2002}.
+
+None of these coefficients is constant. The thermo-optic coefficient of silica decreases monotonically on cooling and vanishes as $T\to0$~\cite{Rego2023}. The CTE of silica becomes negative below $\sim$150~K~\cite{Gupta1996}. The strain response $1-p_e$ of a Ge-doped fiber decreases from 0.829 at 300~K to 0.792 at 77~K~\cite{Girmen2023}. As a result, the intrinsic sensitivity of bare gratings collapses below $\sim$100~K (Sec.~\ref{subsec:state_of_art}).
+
+Commercial gratings are protected by a polymer coating. If the coating, of cross-section $A_c$, Young's modulus $E_c$ and CTE $\alpha_c$, is rigidly bonded to the fiber (cross-section $A_f$, modulus $E_f$), force equilibrium of the composite imposes on the grating a thermally induced strain
+\begin{equation}
+  \varepsilon_{\mathrm{th}} = \frac{E_cA_c}{E_fA_f + E_cA_c}
+  \left(\alpha_c - \alpha_f\right)\Delta T ,
+  \label{eq:coating_strain}
+\end{equation}
+so that the temperature sensitivity of a coated grating becomes
+\begin{equation}
+  S_T \equiv \frac{1}{\lambda_B}\frac{\mathrm{d}\lambda_B}{\mathrm{d}T}
+  = (1-p_e)\,\frac{E_cA_c}{E_fA_f + E_cA_c}\left(\alpha_c-\alpha_f\right)
+  + \alpha_f + \xi .
+  \label{eq:coated_sensitivity}
+\end{equation}
+Because $\alpha_c$ exceeds $\alpha_f$ by one to two orders of magnitude, the first term dominates at cryogenic temperatures. It grows with the stiffness and cross-section of the coating, saturating for $E_cA_c \gg E_fA_f$~\cite{Rajinikumar2009,Habisreuther2012}. Since the properties of polymers change markedly between room and cryogenic temperature, the response of coated gratings is non-linear and specific to each coating, and the visco-elastic nature of polymers may introduce hysteresis. These considerations motivate the comparative study of coating material and thickness resented in this work.
+
+\subsection{State of the Art: FBG Sensitivity}
+\label{subsec:state_of_art}
+\begin{itemize}
+    \item Current advancements in FBG thermal sensitivity at cryogenic temperatures \cite{James2002}.
+    \item Comparison of standard setups used in the literature (e.g., climatic chambers, helium cryostats) \cite{Lupi2008}.
+    \item Why our specific pressure-based approach provides novel insights or specific validation?
+\end{itemize}
+
+The thermal response of a bare silica FBG is governed by the thermo-optic coefficient $\xi$ and, to a lesser extent, by the thermal expansion coefficient $\alpha$ of the fiber (Eq.~\ref{eq:strain_temp}). Both decrease strongly on cooling: the sensitivity of a standard grating at 1550~nm falls from about 11.6~pm/K at room temperature to 0.35~pm/K at 77~K, and vanishes at liquid-helium temperatures~\cite{Reid1998,James2002}. The response is also markedly non-linear between 77 and 300~K~\cite{Gupta1996,James2002}. Near the LAr temperature (87~K), millikelvin resolution with a bare grating would therefore require sub-femtometre wavelength resolution, which is beyond the reach of commercial interrogators.
+
+Sensitivity is usually recovered by transferring to the grating the thermal strain of a material with a larger coefficient of thermal expansion. Early sensors bonded the FBG to aluminum or PMMA substrates, reaching 20 and 40~pm/K at 100~K, respectively~\cite{Gupta1996}. Teflon substrates gave
+39~pm/K at 77~K~\cite{Mizunami2001}, and bimetallic transducers have reached several hundred pm/K over spans of a few kelvin~\cite{Li2009}. Substrate-based sensors are, however, bulky and slow, and they depend critically on the adhesive. Metallic coatings (Al, Cu, Pb, In, TiN, Cu--In) deposited on the cladding extend operation down to about 15~K~\cite{Lupi2008,Rajinikumar2008,Rajinikumar2009,Hsu2021,CuIn2026}. Their drawbacks are a complex deposition process and a response that depends on coating thickness and on the mounting technique~\cite{Rajinikumar2009,CuIn2026}. Polymer coatings are the simplest alternative and are commercially available. An Ormocer layer adds 2.4~pm/K between 50 and 300~K~\cite{Habisreuther2012}, while thicker polymer coatings have yielded up to 48~pm/K between 88 and 298~K~\cite{Sampath2017}. Comprehensive reviews of coating-based approaches are given in Refs.~\cite{Stephen2025,Coatings2025}.
+
+Sensitivity alone does not determine metrological performance. Polymers are viscoelastic, and the coating can introduce hysteresis and drift. At NIST, hysteresis of polyimide-coated gratings was identified as a dominant contribution to an expanded uncertainty of 0.5~K ($k=2$) between 233 and
+393~K~\cite{Ahmed2015}, which motivated dedicated compensation algorithms~\cite{Ahmed2022}. Under cryogenic thermal cycling, Ormocer-coated FBGs showed an expanded uncertainty of 0.13~K at 77~K~\cite{Ramalingam}, and different sensitivities on heating and cooling have been reported for
+Ormocer-coated fibres~\cite{Lu2014}. Deployed systems, such as those for the HL-LHC superconducting magnets and links~\cite{Chiuchiolo2014} and for LN$_2$-cooled superconducting  ables~\cite{LN2cable2026}, accordingly operate at the 0.1~K level, two orders of magnitude above the precision required for LArTPC thermometry.
+
+Most characterizations are carried out in cryostats or on cold copper blocks during continuous cool-down or warm-up, with a reference thermometer mounted close to the rating~\cite{Roths2006,James2002,Habisreuther2012}. Under such transient conditions, the thermal lag between the reference and the coated fiber, which grows with coating thickness, biases the extracted
+sensitivity and limits reproducibility. Immersion in a boiling cryogen provides isothermal conditions, but only at a single temperature. Stepping the pressure of a saturated LN$_2$ bath combines both advantages. Each pressure plateau defines a quasi-isothermal point set by the saturation curve~\cite{Span2000}. FBGs and reference RTDs share the same liquid. The 1--4.5~bar range spans 77--93~K and brackets the LAr operating temperature. The hydrostatic pressure coefficient of silica gratings, of order $-3$~pm/MPa~\cite{Xu1993}, corresponds to about 1~pm over this range and must be accounted for in low-sensitivity samples.
+
+Resistance thermometry has already met the DUNE requirements: RTD cross-calibration in cryogenic liquids has reached 2.5~mK for the ProtoDUNE-SP temperature monitors~\cite{GarciaPeris2025,ProtoDUNE_SP,DUNE_TDR_IV}. No comparable FBG result exists in the 77--93~K range. For an interrogator resolution of $\sim$30~fm, a precision of 5~mK requires a sensitivity of at least 6~pm/K. To our knowledge, commercial fibers with thick polymer coatings, PEEK in particular, have not been systematically characterized in this range in terms of run-to-run repeatability. This work addresses that gap.
+
+
+% ==========================================
+\section{Materials and Methods}
+% ==========================================
+
+\subsection{Tested Fibers and Coatings}
+
+To evaluate the impact of the coating on the repeatability, several commercial fibers with different coating materials and diameters were characterized. The specifications of the tested samples are summarized in Table \ref{tab:fiber_specs}.
+
+\begin{table}[htpb]
+    \centering
+    \caption{Specifications of the tested fiber samples.}
+    \label{tab:fiber_specs}
+    \begin{tabular}{llcc}
+        \toprule
+        \textbf{Fiber ID} & \textbf{Coating Material} & \textbf{Diameter ($\mu m$)} & \textbf{Sample Type} \\
+        \midrule
+        DW-3 & Ormocer-T & 250 & Commercial \\
+        FBGS-2 & Ormocer & 250 & Commercial \\
+        PEEK-3 & PEEK & 200 & Commercial \\
+        PEEK-7 & PEEK & 400 & Commercial \\
+        PEEK-1 & PEEK & 400 & Commercial \\
+        PEEK-4 & PEEK & 400 & Commercial \\
+        POLY-2 & Polyimide & 200 & Commercial \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Experimental Setup}
+\begin{itemize}
+    \item Liquid nitrogen ($LN_2$) filled pressure vessel.
+    \item System description: Creation of manual pressure plateaus to stabilize temperature.
+    \item Manual valve operation to regulate the boil-off gas/air escaping from the vessel.
+\end{itemize}
+
+\begin{figure}[htpb]
+    \centering
+    % \includegraphics[width=0.7\textwidth]{figures/setup_diagram.png}
+    \vspace{4cm} % Placeholder space for the image
+    \caption{Schematic of the pressure-based experimental setup filled with liquid nitrogen, highlighting the manual valve used for plateau generation.}
+    \label{fig:setup}
+\end{figure}
+
+\subsection{Vessel Thermodynamics and Pressure Control}
+\begin{itemize}
+    \item Basic thermodynamics of the pressurized vessel.
+    \item Relationship between pressure and boiling point of $LN_2$.
+    \item Nitrogen triple point ($63.15$ K at $12.53$ kPa) 
+\end{itemize}
+
+The experimental setup utilizes liquid nitrogen ($LN_2$) as the cryogenic medium. The thermal environment is controlled by manipulating the internal pressure of the vessel, which dictates the boiling point of the nitrogen according to the saturation curve. \\
+
+The system operates in the pressure range between 1 bar and 4.5 bar. Thermodynamics of $LN_2$ dictates that this pressure interval corresponds to a temperature range of approximately 77 K to 93 K, respectively. Pressure is regulated using a manual valve, allowing for controlled gas release to establish stable pressure plateaus. This mechanism ensures a quasi-static thermal equilibrium, crucial for the accurate characterization of the FBG sensitivity.
+
+\begin{figure}[htpb]
+    \centering
+    % \includegraphics[width=0.7\textwidth]{figures/pressure_temp_curve.pdf}
+    \vspace{5cm} 
+    \caption{Theoretical $LN_2$ saturation curve showing the operating range (1 to 4.5 bar), corresponding to approximately 77 K to 93 K. The manual valve control allows precise navigation within these thermal limits.}
+    \label{fig:n2_theory}
+\end{figure}
+
+\subsection{Data Acquisition System (LabView and FemtoSense)}
+\begin{itemize}
+    \item Overview of the readout architecture (FBG interrogator + RTD readout).
+    \item LabVIEW interface
+\end{itemize}
+
+\begin{figure}[htpb]
+    \centering
+    % Columna izquierda: DAQ / Readout
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \vspace{4cm} % <-- AQUÍ: Borra esta línea y descomenta la siguiente al subir tu foto
+        % \includegraphics[width=\textwidth]{figures/daq_readout.png} 
+        \text{(a) Temperature DAQ / Readout}
+    \end{minipage}
+    \hfill
+    % Columna derecha: Interrogador
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \vspace{4cm} % <-- AQUÍ: Borra esta línea y descomenta la siguiente al subir tu foto
+        % \includegraphics[width=\textwidth]{figures/interrogator.png}
+        \text{(b) Optical Interrogator}
+    \end{minipage}
+    
+    \caption{Experimental data acquisition system: (a) Temperature processing unit (RTD readout and DAQ card) and (b) Optical interrogator unit for FBG signal monitoring.}
+    \label{fig:daq_architecture}
+\end{figure}
+
+
+The data acquisition system consists of two independent modules, one for optical signal interrogation and one for thermal monitoring, synchronized through a post-acquisition time-stamping procedure.
+
+\begin{itemize}
+    \item \textbf{Independent Modules}: The setup utilizes a FemtoSense optical interrogator and a National Instruments DAQ unit for RTD readings. Each module is operated via independent instances, allowing for optimized sampling rates for each sensor type.
+    \item \textbf{Data Synchronization Strategy}: Since the systems are independent, synchronization is achieved by recording the system's absolute time (UTC) for every data point. This ensures that the FBG wavelength shifts and RTD temperature data can be time-aligned during the post-processing phase.
+    \item \textbf{Data Alignment}: A custom post-processing algorithm performs a linear interpolation on the temperature data to match the specific timestamps of the optical wavelength measurements, ensuring sub-second alignment across all channels.
+\end{itemize}
+
+\begin{table}[htpb]
+    \centering
+    \caption{Technical specifications of the DAQ and interrogation hardware.}
+    \label{tab:daq_specs}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Parameter} & \textbf{Optical Interrogator} & \textbf{RTD Readout (DAQ)} \\
+        \midrule
+        Sampling Rate & 250 Hz & ? Hz \\
+        Resolution & 30 fm & ? K \\
+        Interface & Ethernet  & NI-DAQmx \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+\begin{figure}[htpb]
+    \centering
+    % \includegraphics[width=0.8\textwidth]{figures/labview_block.png}
+    \vspace{4cm} % Placeholder space for the image
+    \caption{LabVIEW block diagram showing ...}
+    \label{fig:labview}
+\end{figure}
+
+\subsection{Data Analysis Procedure}
+\begin{itemize}
+    \item \textbf{Plateau Identification}: Selection of temporal windows for stable pressure/temperature conditions...
+    \item \textbf{Statistical Processing}: Calculation of the mean wavelength and temperature for each plateau...
+    \item \textbf{Sensitivity Extraction}: Linear regression applied to the average values of the plateaus to determine the thermal sensitivity ($\Delta \lambda / \Delta T$)...
+    \item \textbf{Error Estimation}: Calculation of the Standard Error of the Mean (SEM) and linear fit uncertainty to...
+\end{itemize}
+
+
+The data processing is structured to minimize signal noise and ensure a rigorous extraction of the thermal sensitivity, as illustrated in Fig. \ref{fig:data_workflow}.
+
+\begin{figure}[htpb]
+    \centering
+    % \includegraphics[width=1.0\textwidth]{figures/workflow_diagram.pdf}
+    \vspace{5cm} % Placeholder
+    \caption{(a) Identification of stable temperature plateaus (shaded regions) in the temporal domain; (b) Zoom-in of a selected plateau showing the raw data distribution, the calculated mean ($\mu$), and the standard error of the mean (SEM); (c) Final linear regression applied to the set of plateau means to extract the thermal sensitivity slope.}
+    \label{fig:data_workflow}
+\end{figure}
+
+To ensure clarity and reproducibility, the mathematical parameters used for the analysis are summarized in Table \ref{tab:analysis_params}.
+
+\begin{table}[htpb]
+    \centering
+    \caption{Mathematical parameters and statistical estimators used in the data reduction process.}
+    \label{tab:analysis_params}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Parameter} & \textbf{Methodology / Estimator} \\
+        \midrule
+        Plateau Stabilization Time & $>300 ?$ s \\
+        Statistical Estimator & Arithmetic Mean ($\bar{x}$) \\
+        Error Representation & Standard Error of the Mean (SEM) \\
+        Regression Model & Weighted Linear Least-Squares Fit \\
+        Goodness of Fit & Coefficient of Determination ($R^2$) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+% ==========================================
+\section{Results and Discussion}
+% ==========================================
+
+\subsection{Time Phase Shift Analysis (FBGs vs RTDs)}
+\begin{itemize}
+    \item Observation of thermal lag between optical sensors (FBGs) and electrical sensors (RTDs).
+    \item Evaluation of coating thickness impact on thermal response time.
+    \item Evaluation of intrinsic hardware and readout latency:.
+\end{itemize}
+
+
+\begin{figure}[htpb]
+    \centering
+    % \includegraphics[width=0.8\textwidth]{figures/transient_analysis.pdf}
+    \vspace{5cm} 
+    \caption{Normalized transient response during a pressure step. The temporal shift ($\Delta t$) between the FBG wavelength response and the reference RTD temperature indicates the thermal lag attributed to the coating and ...}
+    \label{fig:time_shift_normalized}
+\end{figure}
+
+\begin{table}[htpb]
+    \centering
+    \caption{Measured thermal lag ($\Delta t$) for different fiber coatings during a 1-bar pressure transition.}
+    \label{tab:thermal_lag}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Fiber ID} & \textbf{Coating} & \textbf{Diameter ($\mu m$)} & \textbf{Avg. Lag ($\Delta t$, s)} \\
+        \midrule
+        DW-3 & Ormocer-T & 250 & $? \pm ?$ \\
+        PEEK-4 & PEEK & 400 & $? \pm ?$ \\
+        PEEK-3 & PEEK & 200 & $? \pm ?$ \\
+        POLY-2 & Polyimide & 200 & $? \pm ?$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Sensitivity and Repeatability Analysis}
+\begin{itemize}
+    \item Control plots with 1 single run (plateaus, fits and summary table)
+
+    \begin{figure}[htpb]
+    \centering
+    % A la izquierda: Wavelength/Temp vs Time con plateaus.
+    % A la derecha: Linear Fit con los puntos del plateau.
+    \vspace{6cm} % Espacio reservado para la figura compuesta
+    \caption{Representative analysis for PEEK-4 fiber during a single experimental run (Date: ...-2026). \textbf{Left:} Temporal evolution of temperature (RTD-8) and FBG wavelength, with highlighted plateaus (P1–P8). \textbf{Right:} Linear sensitivity fit based on the plateau mean values. The corresponding sensitivity parameters and $R^2$ coefficient are detailed in Table \ref{tab:peek4_run1_summary}.}
+    \label{fig:control_plot_run1}
+\end{figure}
+
+% Modificar valores
+\begin{table}[htpb]
+    \centering
+    \caption{Sensitivity summary for PEEK-4 fiber, Run 1 (09-06-2026).}
+    \label{tab:peek4_run1_summary}
+    \begin{tabular}{lccc}
+        \toprule
+        Sensor & Polarization & Sensitivity (pm/K) & $R^2$ \\
+        \midrule
+        Sensor 1 & P & $17.76 \pm 0.06$ & 0.9999 \\
+        Sensor 1 & S & $17.77 \pm 0.06$ & 0.9999 \\
+        Sensor 2 & P & $19.55 \pm 0.14$ & 0.9998 \\
+        Sensor 2 & S & $19.21 \pm 0.09$ & 0.9999 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+    \item Results (table) of every coating (repeatability across different temperature cycles (3 runs)).
+\end{itemize}
+
+\begin{table}[htpb]
+    \centering
+    \caption{Summary of thermal sensitivity and repeatability performance across different fiber coatings. Values are derived from multiple experimental runs.}
+    \label{tab:repeatability_summary}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Fiber ID} & \textbf{Coating} & \textbf{Mean Sens. (pm/K)} & \textbf{Repeatability $\sigma$ (pm/K)} & \textbf{Runs ($n$)} \\
+        \midrule
+        DW-3 & Ormocer-T & 4.715 & 0.057 & 3 \\
+        FBGS-2 & Ormocer & 7.186 & 0.112 & 3 \\
+        PEEK-7 & PEEK & 19.623 & 0.724 & 3 \\
+        PEEK-1 & PEEK & 20.593 & 0.187 & 3 \\
+        POLY-2 & Polyimide & 3.641 & 0.084 & 3 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htpb]
+    \centering
+    % \includegraphics[width=0.8\textwidth]{figures/peek4_repeatability.png}
+    \vspace{6cm} % Placeholder space for the image
+    \caption{Thermal sensitivity repeatability study for the PEEK-4 fiber ($450\,\mu$m diameter). Data points represent the measured sensitivity across three different experimental days. Vertical error bars indicate the individual linear fit uncertainty ($u_{fit}$), while the shaded region represents the temporal stability ($\sigma$) calculated from the run-to-run variation.}
+    \label{fig:peek4_repeatability}
+\end{figure}
+
+\begin{figure}[htpb]
+    \centering
+    % \includegraphics[width=0.8\textwidth]{figures/sensitivity_plot.png}
+    \vspace{5cm} % Placeholder space for the image
+    \caption{Global thermal sensitivity summary for the tested coatings. Markers represent the mean sensitivity ($\mu$) across all experimental runs, and error bars denote the standard deviation ($\sigma$) between runs, quantifying measurement repeatability. Individual results for each run are overlaid to illustrate the sensitivity distribution.}
+    \label{fig:global_sensitivity_summary}
+
+
+\end{figure}
+
+
+% ==========================================
+\section{Conclusions}
+% ==========================================
+\begin{itemize}
+    \item Summary of the most repeatable coating materials 
+    \item Summary of the best coating and thickness (PEEK 400 (20 pm/K)).
+    \item Viability of the manual pressure-based plateau method.
+    \item Future work improvements (new pressure set-up).
+\end{itemize}
+
+The repeatability study demonstrates the feasibility of the manual pressure-based setup for characterizing FBG sensors at cryogenic temperatures. Based on our findings, the PEEK-coated fibers, particularly the $400~\mu$m variant, exhibit the highest thermal sensitivity, making them ideal for high-precision applications. Conversely, X? coatings offer superior temporal response, suitable for fast transient measurements. \\
+
+Table \ref{tab:conclusion_matrix} provides a summary recommendation for material selection based on the specific requirements of the cryogenic system.
+
+\begin{table}[htpb]
+    \centering
+    \caption{Performance matrix for coating selection in cryogenic applications.}
+    \label{tab:conclusion_matrix}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Coating} & \textbf{Sensitivity} & \textbf{Repeatability} & \textbf{Thermal Lag} & \textbf{Best for...} \\
+        \midrule
+        Ormocer-T & Moderate & Excellent? & Low? & General purpose? \\
+        PEEK ($400~\mu m$) & High & Good? & High? & Precision mapping? \\
+        Polyimide & Low & High? & Very Low? & Dynamic changes? \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\appendix
+\section{Technical Specifications of Experimental Setup}
+
+This appendix provides the technical details of the equipment utilized in this study, ensuring the reproducibility of the experiments.
+
+\subsection{Optical Interrogator}
+The optical interrogation system utilized is the [Poner nombre del modelo]. Its main technical characteristics are summarized in Table \ref{tab:interrogator_specs}.
+
+\begin{table}[htpb]
+    \centering
+    \caption{Technical specifications of the optical interrogator.}
+    \label{tab:interrogator_specs}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Parameter} & \textbf{Value} \\
+        \midrule
+        Wavelength Range & [e.g., 1500 -- 1600 nm] \\
+        Wavelength Resolution & [e.g., 1 pm] \\
+        Sampling Rate & [e.g., 1 kHz] \\
+        Optical Output Power & [e.g., -10 dBm] \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{DAQ and RTD Readout System}
+The thermal monitoring system integrates a National Instruments DAQ for RTD signal conditioning.
+
+\begin{table}[htpb]
+    \centering
+    \caption{Technical specifications of the thermal DAQ unit.}
+    \label{tab:daq_specs}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Parameter} & \textbf{Value} \\
+        \midrule
+        Module Model & [e.g., NI-9217] \\
+        Temperature Resolution & [e.g., 0.01 K] \\
+        Accuracy & [e.g., $\pm 0.1$ K] \\
+        Sampling Rate & [e.g., 100 Hz] \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ==========================================
+% References
+% ==========================================
+\begin{thebibliography}{99}
+
+% --- Bases Teóricas (FBGs) ---
+\bibitem{Othonos1997}
+A. Othonos, 
+``Fiber Bragg gratings,'' 
+\textit{Review of Scientific Instruments}, vol. 68, no. 12, pp. 4309--4341, 1997.
+
+\bibitem{Rao1997}
+Y. J. Rao, 
+``In-fibre Bragg grating sensors,'' 
+\textit{Measurement Science and Technology}, vol. 8, no. 4, pp. 355--375, 1997.
+
+\bibitem{Kashyap2009}
+R. Kashyap, 
+\textit{Fiber Bragg Gratings}, 2nd ed. San Diego: Academic Press, 2009.
+
+\bibitem{Rego2023}
+G. Rego,
+``Temperature dependence of the thermo-optic coefficient of SiO$_2$ glass,''
+\textit{Sensors} \textbf{23} (2023) 6023. doi:10.3390/s23136023
+
+\bibitem{Girmen2023}
+C. Girmen, C. Dittmar, T. Siedenburg, M. Gastens, M. Wlochal, N. K\"onig,
+K.-U. Schr\"oder, S. Schael, and R. H. Schmitt,
+``Young's modulus-independent determination of fibre parameters for
+Rayleigh-based optical frequency domain reflectometry from cryogenic
+temperatures up to 353 K,''
+\textit{Sensors} \textbf{23} (2023) 4607. doi:10.3390/s23104607
+
+\bibitem{Rice2014}
+B. Rice, J. Quinzi, L. Lund, J. Ulreich, and M. Shoup,
+``Measurement of Young's modulus and damping of fibers at cryogenic temperatures,''
+\textit{Cryogenics} \textbf{63} (2014) 43--48. doi:10.1016/j.cryogenics.2014.06.010
+
+\bibitem{Vlugter2022}
+P. Vlugter and Y. Bellouard,
+``Abnormal temperature dependent elastic properties of fused silica irradiated
+by ultrafast lasers,''
+\textit{Phys. Rev. Mater.} \textbf{6} (2022) 033602.
+doi:10.1103/PhysRevMaterials.6.033602
+
+% --- State-of-the-art ----
+\bibitem{Reid1998}
+M. B. Reid and M. Ozcan,
+``Temperature dependence of fiber optic Bragg gratings at low temperatures,''
+\textit{Opt. Eng.} \textbf{37} (1998) 237. doi:10.1117/1.601610
+
+\bibitem{James2002}
+S. W. James, R. P. Tatam, A. Twin, M. Morgan, and P. Noonan,
+``Strain response of fibre Bragg grating sensors at cryogenic temperatures,''
+\textit{Meas. Sci. Technol.} \textbf{13} (2002) 1535--1539. doi:10.1088/0957-0233/13/10/304
+
+\bibitem{Gupta1996}
+S. Gupta, T. Mizunami, T. Yamao, and T. Shimomura,
+``Fiber Bragg grating cryogenic temperature sensors,''
+\textit{Appl. Opt.} \textbf{35} (1996) 5202--5205. doi:10.1364/AO.35.005202
+
+\bibitem{Mizunami2001}
+T. Mizunami, H. Tatehata, and H. Kawashima,
+``High-sensitivity cryogenic fibre-Bragg-grating temperature sensors using Teflon substrates,''
+\textit{Meas. Sci. Technol.} \textbf{12} (2001) 914--917. doi:10.1088/0957-0233/12/7/329
+
+\bibitem{Li2009}
+K. Li, Z. Zhou, and A. Liu,
+``A high sensitive fiber Bragg grating cryogenic temperature sensor,''
+\textit{Chin. Opt. Lett.} \textbf{7} (2009) 121--123. doi:10.3788/COL20090702.0121
+
+\bibitem{Lupi2008}
+C. Lupi, F. Felli, A. Brotzu, M. A. Caponero, and A. Paolozzi,
+``Improving FBG sensor sensitivity at cryogenic temperature by metal coating,''
+\textit{IEEE Sens. J.} \textbf{8} (2008) 1299--1304. doi:10.1109/JSEN.2008.926943
+
+\bibitem{Rajinikumar2008}
+R. Rajini-Kumar, M. Suesser, K. G. Narayankhedkar, G. Krieg, and M. D. Atrey,
+``Performance evaluation of metal-coated fiber Bragg grating sensors for sensing cryogenic temperature,''
+\textit{Cryogenics} \textbf{48} (2008) 142--147. doi:10.1016/j.cryogenics.2008.02.007
+
+\bibitem{Rajinikumar2009}
+R. Rajinikumar, M. S\"u{\ss}er, K. G. Narayankhedkar, G. Krieg, and M. D. Atrey,
+``Design parameter evaluation of a metal recoated fiber Bragg grating sensors for measurement of cryogenic temperature or stress in superconducting devices,''
+\textit{Cryogenics} \textbf{49} (2009) 202--209. doi:10.1016/j.cryogenics.2009.01.005
+
+\bibitem{Hsu2021}
+CY Hsu, CC Chiang, TS Hsieh, HC Hsu, L Tsai, CH Hou,
+``Study of fiber Bragg gratings with TiN-coated for cryogenic temperature measurement,''
+\textit{Opt. Laser Technol.} \textbf{136} (2021) 106768. doi:10.1016/j.optlastec.2020.106768
+
+\bibitem{CuIn2026}
+Alem, A.K., Morana, A., Girard, S., Chatelon, J.P., Yu, P., Phan-Huy, M.C., Tomboza, W., Tetsing Talla, S.F., Vocanson, F., Fricano, F. and Meyer, A.,
+``Effect of bonding material and fixing techniques on the calibration of copper--indium bimetallic-coated FBG-based cryogenic temperature sensors for aerospace applications,''
+\textit{Sensors} \textbf{26} (2026) 5773. doi:10.3390/s26185773
+
+\bibitem{Habisreuther2012}
+T. Habisreuther, E. Hailemichael, W. Ecke, I. Latka, K. Schr\"oder, C. Chojetzki, K. Schuster, M. Rothhardt, and R. Willsch,
+``ORMOCER coated fiber-optic Bragg grating sensors at cryogenic temperatures,''
+\textit{IEEE Sens. J.} \textbf{12} (2012) 13--16. doi:10.1109/JSEN.2011.2108280
+
+\bibitem{Sampath2017}
+U. Sampath, D. Kim, and M. Song,
+``Coupled-fiber Bragg grating sensor structure for cryogenic conditions,''
+\textit{Proc. SPIE} \textbf{10374} (2017) 1037408. doi:10.1117/12.2274602
+
+\bibitem{Stephen2025}
+J Stephen, P Pal, J Mathew,
+``Advances in cryogenic temperature sensing using fiber Bragg grating: a review,''
+\textit{IEEE Sens. J.} \textbf{25} (2025) 23514--23520. % TODO: DOI (IEEE Xplore doc. 11008473)
+
+\bibitem{Coatings2025}
+C Vendittozzi, E Di Micco, MA Caponero, R D'Amato,
+``Functional coatings for fiber Bragg gratings: a critical review of deposition techniques for embedded and harsh-environment applications,''
+\textit{Coatings} \textbf{15} (2025) 1268. doi:10.3390/coatings15111268
+
+\bibitem{Ahmed2015}
+Z. Ahmed, B. J. Filla, W. F. Guthrie, and J. S. Quintavalle,
+``Fiber Bragg grating based thermometry,''
+\textit{NCSLI Measure J. Meas. Sci.} \textbf{10} (2015); arXiv:1603.07688.
+
+\bibitem{Ahmed2022}
+Z. Ahmed,
+``Hysteresis compensation in temperature response of fiber Bragg grating thermometers using dynamic regression,''
+\textit{Sens. Actuators A} (2022) 113872. doi:10.1016/j.sna.2022.113872
+
+\bibitem{Ramalingam}
+R. Ramalingam,
+``Investigation of thermal cycling response and stability of polymer coated fiber Bragg grating sensors at cryogenic temperatures,''
+OSTI ETDE record 22359267.
+
+\bibitem{Lu2014}
+X. Lu, MA. Soto, L. Thévenaz,
+``Millikelvin resolution in cryogenic temperature distributed fibre sensing based on coherent Rayleigh scattering,''
+\textit{Proc. SPIE} \textbf{9157} (2014), 23rd Int. Conf. Optical Fibre Sensors. doi:10.1117/12.2059659 % TODO: article number
+
+\bibitem{Chiuchiolo2014}
+A. Chiuchiolo, M. Bajko, J. C. Perez, H. Bajas, M. Consales, M. Giordano, G. Breglio, and A. Cusano,
+``Fiber Bragg grating cryosensors for superconducting accelerator magnets,''
+\textit{IEEE Photonics J.} \textbf{6} (2014) 1--10. doi:10.1109/JPHOT.2014.2343994
+
+\bibitem{LN2cable2026}
+X. Chen, J. Yu, T. Li, H. Gao, X. Gui, M. Zhu, J. Wang, Z. Li,
+``In situ temperature monitoring of superconducting cables in liquid nitrogen via a centerline-deployed FBG array,''
+\textit{Photonics} \textbf{13} (2026) 389. doi:10.3390/photonics13040389
+
+\bibitem{Roths2006}
+J. Roths, G. Andrejevic, R. Kuttler, and M. Su{\ss}er,
+``Calibration of fiber Bragg cryogenic temperature sensors,''
+in \textit{Optical Fiber Sensors}, OSA Technical Digest (2006), paper TuE81. doi:10.1364/OFS.2006.TuE81
+
+\bibitem{Span2000}
+R. Span, E. W. Lemmon, R. T. Jacobsen, W. Wagner, and A. Yokozeki,
+``A reference equation of state for the thermodynamic properties of nitrogen for temperatures from 63.151 to 1000 K and pressures to 2200 MPa,''
+\textit{J. Phys. Chem. Ref. Data} \textbf{29} (2000) 1361. doi:10.1063/1.1349047
+
+\bibitem{Xu1993}
+M. G. Xu, L. Reekie, Y. T. Chow, and J. P. Dakin,
+``Optical in-fibre grating high pressure sensor,''
+\textit{Electron. Lett.} \textbf{29} (1993) 398--399. doi:10.1049/el:19930267
+
+\bibitem{GarciaPeris2025}
+M. Antonova, J. Cap\'o, A. Cervera, P. Fern\'andez, M. \'A. Garc\'ia-Peris, and X. Pons,
+``Millikelvin-precision temperature sensing for advanced cryogenic detectors,''
+\textit{Nucl. Instrum. Methods Phys. Res. A} \textbf{1082} (2026) 171062. doi:10.1016/j.nima.2025.171062
+
+\bibitem{ProtoDUNE_SP}
+A. Abed Abud \textit{et al.} (DUNE Collaboration),
+``Design, construction and operation of the ProtoDUNE-SP Liquid Argon TPC,''
+\textit{JINST} \textbf{17} (2022) P01005. doi:10.1088/1748-0221/17/01/P01005
+
+\bibitem{DUNE_TDR_IV}
+B. Abi \textit{et al.} (DUNE Collaboration),
+``Deep Underground Neutrino Experiment (DUNE), Far Detector Technical Design Report, Volume IV: Far Detector Single-phase Technology,''
+\textit{JINST} \textbf{15} (2020) T08010. doi:10.1088/1748-0221/15/08/T08010
+
+% --- Sensores Criogénicos y Aplicaciones ---
+\bibitem{James2002}
+S. W. James and R. P. Tatam, 
+``Optical fibre long-period grating sensors: characteristics and application,'' 
+\textit{Measurement Science and Technology}, vol. 14, no. 5, R49, 2003.
+
+\bibitem{Lupi2008}
+C. Lupi, F. Felli, L. Ippoliti, et al., 
+``Metal coating for enhancing the sensitivity of fibre Bragg grating sensors at cryogenic temperatures,'' 
+\textit{Smart Materials and Structures}, vol. 17, no. 3, 035005, 2008.
+
+\bibitem{Salin2008}
+M. Salin et al.,
+``Fiber Bragg grating sensors for cryogenic temperature measurements,'' 
+\textit{Proceedings of SPIE - The International Society for Optical Engineering}, 2008.
+
+% --- Recubrimientos y Caracterización (PEEK/Polyimide) ---
+\bibitem{Bock2004}
+W. J. Bock, M. Beaulieu, S. E. Kreismanis, and W. Urbanczyk, 
+``Pressure effects on fiber Bragg grating temperature sensors,'' 
+\textit{IEEE Transactions on Instrumentation and Measurement}, vol. 53, no. 4, pp. 1107--1112, 2004.
+
+\bibitem{Zhao2007}
+Y. Zhao et al.,
+``Performance analysis of polyimide-coated fiber Bragg grating sensors,''
+\textit{Optics and Lasers in Engineering}, vol. 45, no. 10, pp. 1011--1015, 2007.
+
+% --- Metodología y Repetibilidad ---
+\bibitem{Bao2007}
+X. Bao and L. Chen, 
+``Recent progress in distributed fiber optic sensors,'' 
+\textit{Sensors}, vol. 7, no. 12, pp. 3095--3125, 2007.
+
+\bibitem{LabVIEW2023}
+National Instruments, ``LabVIEW 2023 Help: Data Acquisition Fundamentals,'' Austin, TX, 2023.
+
+\bibitem{FemtoSenseManual}
+FemtoSense, ``Optical Interrogator Model [Tu modelo]: Technical Data Sheet and User Manual,'' [Año].
+
+
+
+\end{thebibliography}
+
+\end{document}
