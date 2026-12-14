@@ -258,7 +258,7 @@ The same procedure is applied to all runs, with a few caveats. Because the press
         PEEK-4  & PEEK      & ENGIONIC & $390 \pm 6$ & 2 & 5  & $18.9 \pm 0.3$   & 2.7 & 5.0 \\
         ORMO-1  & Ormocer   & FBGS     & $195 \pm 1$ & 4 & 8  & $7.19 \pm 0.03$  & 2.6 & 0.9 \\
         ORMOT-1 & Ormocer-T & FBGS     & $157 \pm 3$ & 4 & 10 & $4.71 \pm 0.02$  & 1.5 & 1.1 \\
-        PEEK-3  & PEEK      & ENGIONIC & $155 \pm 1$ & 1 & 5  & $3.09 \pm 0.02$  & 0.9 & --- \\
+        POLY-2  & PEEK      & ENGIONIC & $155 \pm 1$ & 1 & 5  & $3.09 \pm 0.02$  & 0.9 & --- \\
         POLY-1  & Polyimide & ENGIONIC & $154 \pm 1$ & 2 & 9  & $3.64 \pm 0.02$  & 1.9 & 0.2 \\
         %POLY-2 & Polyimide + thin PEEK & ENGIONIC & $155 \pm 1$ & 1 & 5 & $3.09 \pm 0.02$ & 0.9 & --- \\
         \bottomrule
@@ -283,7 +283,7 @@ As described in Sec.~\ref{subsec:protocol}, the thermal sensitivity of each fibe
 
 Table~\ref{tab:repeatability_summary} summarizes the results of the thermal sensitivity studies for all tested fiber configurations, giving the mean fiber sensitivity, the worst single-sensor repeatability, and the response uniformity. The worst repeatability across all sensors in the same fiber is below 3\% for all configurations except PEEK-2, where one grating (Sensor~3) exhibited a higher response during its first cooldown cycle due to initial mechanical settling (yielding 8.4\%, while the other two gratings remained within 3.0\%). Overall, these results show that the calibration is reproducible under repeated thermal cycles, with residual strain effects under control.
 
-%The sensitivities in Table~\ref{tab:repeatability_summary} follow the dependence on coating thickness and material properties predicted by Eq.~\ref{eq:linear_sensitivity}. Comparing the PEEK fibers highlights the dominant role of coating thickness: thin PEEK-3 has a sensitivity of only $\simeq 3~\text{pm/K}$, while the $\sim 2.5\text{--}3$ times thicker PEEK fibers exhibit an increase of their sensitivity by roughly a factor of six ($\simeq 20~\text{pm/K}$). Within the thick PEEK group, the sensitivity also increases with the outer diameter.
+%The sensitivities in Table~\ref{tab:repeatability_summary} follow the dependence on coating thickness and material properties predicted by Eq.~\ref{eq:linear_sensitivity}. Comparing the PEEK fibers highlights the dominant role of coating thickness: thin POLY-2 has a sensitivity of only $\simeq 3~\text{pm/K}$, while the $\sim 2.5\text{--}3$ times thicker PEEK fibers exhibit an increase of their sensitivity by roughly a factor of six ($\simeq 20~\text{pm/K}$). Within the thick PEEK group, the sensitivity also increases with the outer diameter.
 
 %The thinner fibers, which share a similar outer diameter ($154\text{--}157\,\mu\text{m}$), exhibit sensitivities of $3\text{--}5~\text{pm/K}$, whereas the slightly thicker ORMO-1 ($195\,\mu\text{m}$) shows an appreciably higher sensitivity of $7.19~\text{pm/K}$. Comparing ORMO-1 (Ormocer) and ORMOT-1 (Ormocer-T) is particularly revealing: when accounting for cross-sectional area, Ormocer-T emerges as the material with the higher response per unit thickness. Specifically, although the cross-sectional area of ORMO-1 is a factor of 2.6 larger, its sensitivity is only a factor of 1.5 higher. This effect can be attributed to differences in polymer properties ($E_c$, $\alpha_c$) and strain transfer efficiency ($\kappa$)~\cite{Popall1998,Zhao2007}.
 
@@ -311,6 +311,15 @@ Fig.~\ref{fig:sensitivity_vs_area} shows the thermal sensitivity as a function o
 
 As predicted by Eq.~\ref{eq:sensitivity_vs_beta}, the thermal sensitivity saturates with increasing coating thickness: thick PEEK fibers ($\beta \approx 8.7\text{--}11.1$) operate in the asymptotic plateau regime where additional coating gradually transfers less strain to the core. In contrast, in the thin-coating regime ($\beta \lesssim 1.5$), the Ormocer, Ormocer-T, and polyimide fibers lie slightly above the PEEK curve, indicating a higher sensitivity per unit thickness at comparable dimensions. However, manufacturing and testing thicker coatings of these materials would be required to determine their asymptotic saturation limit ($S_{\max}$).
 
+%Eq.~\ref{eq:sensitivity_vs_beta} predicts a sublinear increase of the
+%sensitivity with coating thickness. The thick PEEK fibers
+%($\beta \approx 8.7$--$11.1$) reach about $60$--$65\%$ of the fitted
+%$S_{\max}$. In the thin-coating regime ($\beta \lesssim 1.5$), POLY-1, ORMO-1
+%and ORMOT-1 lie above the PEEK model curve, while POLY-2 is compatible with it.
+%However, manufacturing and testing thicker coatings of polyimide, Ormocer and
+%Ormocer-T would be required to determine their asymptotic sensitivity
+%($S_{\max}$).
+
 \begin{figure}[!h]
     \centering
     \includegraphics[width=\columnwidth]{figures/fig_noise_reduction_benchmark.pdf}
@@ -330,7 +339,7 @@ Since we are only concerned with relative temperature variations rather than abs
 
 The direct point-to-point comparison between the FBG and RTD measurements yields an RMS difference of $2.5~\text{mK}$. This is slightly higher than the quadrature sum of the individual linear-fit residuals ($2.1~\text{mK}$), indicating additional differential fluctuations between the RTD and FBG sensors due to their slightly different positions within the sensing capsule. 
 
-To evaluate thermal tracking under more abrupt yet still small temperature variations, all 20 plateaus from the three runs of PEEK-4 Sensor~1 were compared point-to-point against the reference RTD. This comparison is shown in Fig.~\ref{fig:peek4_all_plateaus_grid}, where panels are grouped by run (rows) and ordered from $92.5~\text{K}$ down to $77.1~\text{K}$ (columns). Both in flat plateaus (variations within $5~\text{mK}$) and in steps with larger temperature drifts ($20\text{--}100~\text{mK}$), the FBG closely follows the RTD measurements. Fig.~\ref{fig:peek4_rms_histogram} shows the histogram of the point-to-point RMS values for all 20 plateaus of PEEK-4, alongside the 18 plateaus of PEEK-3. For PEEK-4, the vast majority of plateaus exhibit an RMS below $5~\text{mK}$, with three clear outliers corresponding to steps near atmospheric pressure, where manual valve adjustments induced stronger boiling in the bath. Because these outliers stem from manual pressure regulation rather than FBG design or interrogator performance, they can be avoided with automated pressure control. Excluding these three outliers, the mean RMS is $3.1~\text{mK}$ ($4.5~\text{mK}$ across all 20 plateaus).
+To evaluate thermal tracking under more abrupt yet still small temperature variations, all 20 plateaus from the three runs of PEEK-4 Sensor~1 were compared point-to-point against the reference RTD. This comparison is shown in Fig.~\ref{fig:peek4_all_plateaus_grid}, where panels are grouped by run (rows) and ordered from $92.5~\text{K}$ down to $77.1~\text{K}$ (columns). Both in flat plateaus (variations within $5~\text{mK}$) and in steps with larger temperature drifts ($20\text{--}100~\text{mK}$), the FBG closely follows the RTD measurements. Fig.~\ref{fig:peek4_rms_histogram} shows the histogram of the point-to-point RMS values for all 20 plateaus of PEEK-4, alongside the 18 plateaus of POLY-2. For PEEK-4, the vast majority of plateaus exhibit an RMS below $5~\text{mK}$, with three clear outliers corresponding to steps near atmospheric pressure, where manual valve adjustments induced stronger boiling in the bath. Because these outliers stem from manual pressure regulation rather than FBG design or interrogator performance, they can be avoided with automated pressure control. Excluding these three outliers, the mean RMS is $3.1~\text{mK}$ ($4.5~\text{mK}$ across all 20 plateaus).
 
 \begin{figure*}[!t]
     \centering
@@ -342,11 +351,11 @@ To evaluate thermal tracking under more abrupt yet still small temperature varia
 \begin{figure}[!h]
     \centering
     \includegraphics[width=\columnwidth]{figures/peek4_vs_peek3_rms_histogram_overlaid.pdf}
-    \caption{Histogram of the point-to-point difference $\mathrm{RMS}(T_{\mathrm{FBG}} - T_{\mathrm{RTD}})$ across all 20 plateaus of PEEK-4 Sensor~1 and all 18 plateaus of PEEK-3 over three independent runs.}
+    \caption{Histogram of the point-to-point difference $\mathrm{RMS}(T_{\mathrm{FBG}} - T_{\mathrm{RTD}})$ across all 20 plateaus of PEEK-4 Sensor~1 and all 18 plateaus of POLY-2 over three independent runs.}
     \label{fig:peek4_rms_histogram}
 \end{figure}
 
-All fiber configurations with thinner coatings ($D \le 200~\mu\text{m}$) exhibit a mean RMS slightly below $10~\text{mK}$; for instance, PEEK-3 yields a mean RMS of $8.5~\text{mK}$ (Fig.~\ref{fig:peek4_rms_histogram}). A semi-quantitative noise decomposition can be constructed from the $\sigma_{\mathrm{total}}$ measurements of both PEEK fibers, as summarized in Table~\ref{tab:thermal_resolution}. Since the intrinsic resolution is expected to scale as $1/S$---a factor of $5.9$ in this case---, assuming comparable bath fluctuations across both sets of runs ($\sigma_{\mathrm{bath}} \simeq 2.8~\text{mK}$) yields an intrinsic resolution of $\sigma_{\mathrm{resol}} \simeq 1.4~\text{mK}$ for the thick-coated PEEK-4 fiber ($1.36~\text{mK}$ in the table to ensure numerical consistency).
+All fiber configurations with thinner coatings ($D \le 200~\mu\text{m}$) exhibit a mean RMS slightly below $10~\text{mK}$; for instance, POLY-2 yields a mean RMS of $8.5~\text{mK}$ (Fig.~\ref{fig:peek4_rms_histogram}). A semi-quantitative noise decomposition can be constructed from the $\sigma_{\mathrm{total}}$ measurements of PEEK-4 and POLY-2, as summarized in Table~\ref{tab:thermal_resolution}. Since the intrinsic resolution is expected to scale as $1/S$---a factor of $5.9$ in this case---, assuming comparable bath fluctuations across both sets of runs ($\sigma_{\mathrm{bath}} \simeq 2.8~\text{mK}$) yields an intrinsic resolution of $\sigma_{\mathrm{resol}} \simeq 1.4~\text{mK}$ for the thick-coated PEEK-4 fiber ($1.36~\text{mK}$ in the table to ensure numerical consistency).
 
 Applying this value to the linear-regime RTD--FBG comparison ($\sigma_{\mathrm{total}} = 2.5~\text{mK}$) implies a lower differential bath fluctuation of $\sigma_{\mathrm{bath}} \simeq 2.1~\text{mK}$, as expected since this plateau was specifically selected for its thermal stability. Finally, substituting these resolution estimates into the individual comparisons of the RTD and FBG traces against the linear drift model yields consistent bath fluctuations of $\sigma_{\mathrm{bath}} = 1.1\text{--}1.2~\text{mK}$ and an intrinsic resolution of $0.3~\text{mK}$ for the reference RTD, in agreement with~\cite{RTDs_paper}.
 
@@ -356,7 +365,7 @@ To conclude, Table~\ref{tab:thermal_resolution} provides a coherent summary of a
     \centering
     \small
     \setlength{\tabcolsep}{4.5pt}
-    \caption{Quadrature decomposition of the RMS residual contributions (in mK), $\sigma_{\mathrm{total}}^2 = (\sigma_{\mathrm{resol}}^{\mathrm{RTD}})^2 + (\sigma_{\mathrm{resol}}^{\mathrm{FBG}})^2 + \sigma_{\mathrm{bath}}^2$, for the linear regime and the full plateau dataset. The ratio of FBG intrinsic resolutions between PEEK-3 and PEEK-4 (Sensor~1) is fixed at $5.9$, corresponding to the inverse ratio of their thermal sensitivities ($18.2 / 3.09$).}
+    \caption{Quadrature decomposition of the RMS residual contributions (in mK), $\sigma_{\mathrm{total}}^2 = (\sigma_{\mathrm{resol}}^{\mathrm{RTD}})^2 + (\sigma_{\mathrm{resol}}^{\mathrm{FBG}})^2 + \sigma_{\mathrm{bath}}^2$, for the linear regime and the full plateau dataset. The ratio of FBG intrinsic resolutions between POLY-2 and PEEK-4 (Sensor~1) is fixed at $5.9$, corresponding to the inverse ratio of their thermal sensitivities ($18.2 / 3.09$).}
 
     \label{tab:thermal_resolution}
     \begin{tabular}{lcccc}
@@ -367,7 +376,7 @@ To conclude, Table~\ref{tab:thermal_resolution} provides a coherent summary of a
         \midrule
         \multicolumn{5}{l}{\textit{All plateaus (excluding outliers)}} \\    
         RTD--(PEEK-4)  & 0.3   &  1.36   & 2.8 & 3.1     \\ 
-        RTD--(PEEK-3)  & 0.3   &  8.0    & 2.8 & 8.5     \\ 
+        RTD--(POLY-2)  & 0.3   &  8.0    & 2.8 & 8.5     \\ 
         \midrule
         \multicolumn{5}{l}{\textit{Linear regime}} \\
         RTD--(PEEK-4)  & 0.3   &  1.36  & 2.1  & 2.5     \\                      
