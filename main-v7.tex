@@ -6,13 +6,7 @@
 \usepackage{siunitx}
 \usepackage{booktabs}
 \usepackage{lineno}
-\usepackage{newtxtext,newtxmath,amsmath,fixme}
-\usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
-\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=2.5cm, minimum height=1cm,text centered, draw=black, fill=gray!20]
-\tikzstyle{process} = [rectangle, minimum width=2.5cm, minimum height=1cm, text centered, draw=black, fill=blue!10]
-\tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=yellow!20]
-\tikzstyle{arrow} = [thick,->,>=stealth]
+\usepackage{newtxtext,newtxmath,amsmath}
 \usepackage{float}
 \journal{Nuclear Instruments and Methods A}
 
@@ -21,8 +15,6 @@
 \begin{frontmatter}
 
 \title{Millikelvin-Precision Thermometry with Coated Fiber Bragg Gratings for Cryogenic Environments}
-%Millikelvin-Precision Thermometry for Cryogenic Environments Using Coated Fiber Bragg Gratings}
-%R\&D on Millikelvin-Precision FBG Thermometry for Cryogenic Environments}
 \author{ 
 V. García, J. Álvarez, S. Benítez, J. Capó, A. Cervera, J. Soto-Ot\'on\fnref{fn1}, S. Teruel, N. Yahlali}
 
@@ -62,7 +54,7 @@ In environments where conventional electrical sensors, such as Resistance Temper
 
 Each FBG consists of a periodic modulation of the refractive index inscribed into the core of the optical fiber, acting as a wavelength-selective mirror. When illuminated by broadband or swept-laser light emitted by an optical interrogator, the grating reflects a narrow spectral band while transmitting the remaining light. Because this Bragg peak shifts with both temperature and mechanical strain, isolating the sensor from external strain is essential for accurate thermometry. Using wavelength-division multiplexing, the same interrogator can simultaneously track multiple gratings written at distinct center wavelengths along a single fiber~\cite{Othonos1997,Kashyap2009}. Although widely adopted for structural health monitoring at ambient temperatures, the use of FBGs for high-precision cryogenic thermometry remains comparatively underexplored.
 
-The development of FBG-based cryogenic sensing systems is being pursued in the context of the Deep Underground Neutrino Experiment (DUNE)~\cite{abi2020deepundergroundneutrinoexperiment}. DUNE employs Liquid Argon Time Projection Chamber (LArTPC) technology to reconstruct three-dimensional trajectories of charged particles traversing its large detector modules, which have approximate dimensions of $60 \times 12 \times 12~\text{m}^3$. The liquid argon (LAr), maintained at \(87~\text{K}\), serves as both the target material and the detection medium, and is continuously recirculated and purified to preserve image quality. Computational Fluid Dynamics (CFD) simulations—extensively used to design the recirculation system—predict a steady-state vertical temperature gradient of approximately \(20~\text{mK}\). Similar gradients have already been observed in the DUNE prototypes at CERN~\cite{Acciarri2020ProtoDUNE,RTDs_paper}. While RTDs provide the required precision, deploying large arrays inside DUNE is challenging in high-voltage regions (such as near the cathode or field cage) and constrained by cabling feedthroughs; dielectric, multiplexed FBG sensors offer a complementary solution for these environments. Accurately measuring these gradients is therefore essential to validate the CFD models and evaluate the performance of the LAr recirculation system.
+The development of FBG-based cryogenic sensing systems is being pursued in the context of the Deep Underground Neutrino Experiment (DUNE)~\cite{abi2020deepundergroundneutrinoexperiment}. DUNE employs Liquid Argon Time Projection Chamber (LArTPC) technology to reconstruct three-dimensional trajectories of charged particles traversing its large detector modules, which have approximate dimensions of $60 \times 12 \times 12~\text{m}^3$. The liquid argon (LAr), maintained at \(87~\text{K}\), serves as both the target material and the detection medium, and is continuously recirculated and purified to preserve image quality. Computational Fluid Dynamics (CFD) simulations---extensively used to design the recirculation system---predict a steady-state vertical temperature gradient of approximately \(20~\text{mK}\). Similar gradients have already been observed in the DUNE prototypes at CERN~\cite{Acciarri2020ProtoDUNE,RTDs_paper}. While RTDs provide the required precision, deploying large arrays inside DUNE is challenging in high-voltage regions (such as near the cathode or field cage) and constrained by cabling feedthroughs; dielectric, multiplexed FBG sensors offer a complementary solution for these environments. Accurately measuring these gradients is therefore essential to validate the CFD models and evaluate the performance of the LAr recirculation system.
 
 A thermal precision better than $5~\text{mK}$ is estimated to be required to resolve the $20~\text{mK}$ vertical gradient. This places stringent demands on both the optical interrogator and the FBG sensors. Because FBG thermal sensitivity depends on the coating material, thickness, and strain-transfer efficiency, we evaluate the response of several fiber configurations with different coating materials and thicknesses, as well as their ability to track small temperature variations.
 
@@ -209,7 +201,7 @@ To verify that the bath reached liquid--vapor equilibrium during the plateaus, w
 \subsection{Data analysis}
 \label{subsec:analysis}
 
-As noted above, the wavelengths of the two orthogonal polarization states provided by the interrogator are averaged to cancel residual birefringence~\cite{Wagreich1996}. The resulting $125~\text{Hz}$ optical trace and the time-aligned RTD response (one sample every $2~\text{s}$) are shown in the top panel of Fig.~\ref{fig:data_workflow} for a representative run (PEEK-4, Sensor~1, Run~1). Within each pressure step, the most stable region—well away from the start and end edges corresponding to valve transitions—is selected as a plateau. A linear least-squares fit based on Eq.~\eqref{eq:linear_sensitivity} is then applied to the resulting plateau averages $(\bar{T}, \bar{\lambda}_B)$ to extract the thermal sensitivity $S$. This fit is shown in the bottom panel of Fig.~\ref{fig:data_workflow}, demonstrating excellent linearity with $R^2 = 0.99999$. 
+As noted above, the wavelengths of the two orthogonal polarization states provided by the interrogator are averaged to cancel residual birefringence~\cite{Wagreich1996}. The resulting $125~\text{Hz}$ optical trace and the time-aligned RTD response (one sample every $2~\text{s}$) are shown in the top panel of Fig.~\ref{fig:data_workflow} for a representative run (PEEK-4, Sensor~1, Run~1). Within each pressure step, the most stable region---well away from the start and end edges corresponding to valve transitions---is selected as a plateau. A linear least-squares fit based on Eq.~\eqref{eq:linear_sensitivity} is then applied to the resulting plateau averages $(\bar{T}, \bar{\lambda}_B)$ to extract the thermal sensitivity $S$. This fit is shown in the bottom panel of Fig.~\ref{fig:data_workflow}, demonstrating excellent linearity with $R^2 = 0.99999$. 
 
 The same procedure is applied to all runs, with a few caveats. Because the pressure was regulated manually with a needle valve rather than through automated control, not all runs contain the same number of plateaus, ranging from 5 to 9. Plateau durations also vary across runs, although all plateaus within a given run are selected to have nearly equal length. 
 
@@ -250,9 +242,6 @@ The same procedure is applied to all runs, with a few caveats. Because the press
     \end{tabular}
 \end{table*}
 
-%The thermal sensitivity $S$ of each FBG sensor was characterized across the boiling temperature range of liquid nitrogen ($77$--$93~\text{K}$) using the linear fit method described in Sec.~\ref{subsec:analysis}. 
-%To check the stability of the calibration under repeated thermal cycling, the fibers were tested across 
-
 As described in Sec.~\ref{subsec:protocol}, the thermal sensitivity of each fiber configuration was evaluated in three independent runs, conducted under similar cooldown and depressurization conditions on separate days. Fig.~\ref{fig:peek4_repeatability} shows the sensitivities measured for the dual-sensor PEEK-4 fiber in all three runs. Sensor~1 yields a mean sensitivity of $18.2 \pm 0.5~\text{pm/K}$, where the uncertainty corresponds to the run-to-run standard deviation, representing a repeatability of 2.7\%. Sensor~2 exhibits a consistently higher sensitivity across all cycles, with a mean of $19.6 \pm 0.4~\text{pm/K}$. Averaging over all gratings and thermal cycles yields an overall representative sensitivity of $18.9 \pm 0.3~\text{pm/K}$ for this fiber configuration, with the uncertainty given as the standard error of the mean. Sensor-to-sensor sensitivity variations along the fiber are quantified by the response uniformity, defined as the relative standard deviation of the sensitivities among all sensors, yielding a value of 5.0\% for PEEK-4. This variation likely accounts for local differences in coating thickness and strain-transfer efficiency, as well as intrinsic differences between the FBGs themselves.
 
 \begin{figure}[!htb]
@@ -263,8 +252,6 @@ As described in Sec.~\ref{subsec:protocol}, the thermal sensitivity of each fibe
     }
     \label{fig:peek4_repeatability}
 \end{figure}
-
-%Table~\ref{tab:repeatability_summary} summarizes the results of the thermal sensitivity studies for all tested fiber configurations, giving the mean fiber sensitivity and the response uniformity. The worst repeatability across all sensors in the same fiber is below 4\% for all fibers, showing that the calibration is reproducible under repeated thermal cycles, with residual strain effects under control.
 
 Table~\ref{tab:repeatability_summary} summarizes the results of the thermal sensitivity studies for all tested fiber configurations, giving the mean fiber sensitivity, the worst single-sensor repeatability, and the response uniformity. The worst repeatability across all sensors in the same fiber is below 3\% for all configurations except PEEK-2, where one grating (Sensor~3) exhibited a higher response during its first cooldown cycle due to initial mechanical settling (yielding 8.4\%, while the other two gratings remained within 3.0\%). Overall, these results show that the calibration is reproducible under repeated thermal cycles, with residual strain effects under control.
 
@@ -360,8 +347,6 @@ Comparing coatings of different polymers and thicknesses demonstrates that, at c
 Among all tested configurations, coating thickness is the dominant parameter: the thick PEEK-coated fibers ($\sim 400~\mu\text{m}$) reach $S \simeq 20~\text{pm/K}$, five to six times the response of the $\sim 155~\mu\text{m}$ polyimide-coated fibers.
 
 This result enables millikelvin-level thermometry, as proven experimentally by our small-variation tracking measurements, which achieve an intrinsic resolution of $1.4~\text{mK}$ for the thick PEEK fibers after suppressing interrogator noise with a $1~\text{s}$ moving-average filter. In direct point-to-point comparisons with the reference RTD across temperature plateaus, the thick PEEK fiber achieves a mean RMS difference of $3.1~\text{mK}$ (compared to $8.5~\text{mK}$ for the thin polyimide-coated fiber), fulfilling the sub-$5~\text{mK}$ precision required to resolve $20~\text{mK}$ cryogenic gradients.
-
-%Paired with a sufficiently low-noise optical interrogator, this enables millikelvin-level thermometry: at $20~\text{pm/K}$, a nominal wavelength resolution of $30~\text{fm}$ corresponds to a temperature-equivalent uncertainty of $1.5~\text{mK}$. This performance is experimentally validated by our small-variation tracking measurements, achieving an intrinsic resolution of $1.4~\text{mK}$ for the thick PEEK fibers after suppressing interrogator noise with a $1~\text{s}$ moving-average filter.
 
 Only a limited material comparison was possible, since thick coatings were available for PEEK only. A two-parameter fit to the three thick PEEK fibers, with $S_b$ fixed to $0.4~\text{pm/K}$, yields $S_{\max} = 31 \pm 9~\text{pm/K}$. Among the thin-coated fibers, ORMOT-1 shows the clearest excess over the extrapolated curve, although additional samples are required to confirm this trend.
 
