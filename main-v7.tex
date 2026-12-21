@@ -149,8 +149,8 @@ For temperature sensing in cryogenic environments, FBG sensors must be coated wi
 \end{itemize}
 A total of seven fiber configurations incorporating these three coating materials were tested (see Table~\ref{tab:repeatability_summary}). All fibers feature a fused-silica core and cladding with a standard cladding diameter of $d = 125~\mu\text{m}$. 
 
-% [v7] reclasificacion PEEK-3 -> POLY-2 y explicacion estructura 2 capas (poliimida + PEEK)
-\chg{To study the effect of coating thickness, thick PEEK-coated fibers ($\sim 400\,\mu\text{m}$) were compared with thin-coated fibers ($150\text{--}200\,\mu\text{m}$) with polyimide, Ormocer, and Ormocer-T coatings. Because PEEK is extruded at high temperature and is not transparent to femtosecond-laser inscription, the gratings are first inscribed through a standard polyimide primary coating ($\sim 150\text{--}155\,\mu\text{m}$), over which the PEEK layer is subsequently extruded. In the three thick PEEK fibers, this polyimide underlayer accounts for less than $5\%$ of the total coating cross-sectional area, so their thermal response is governed by the PEEK jacket. In contrast, POLY-2 consists of a $150\,\mu\text{m}$ polyimide-coated fiber with only a thin extruded PEEK outer layer of a few micrometers ($>80\%$ polyimide by area), and is therefore grouped with the polyimide fibers.} Because the thickness of the coating can vary slightly along the fiber, its outer diameter $D$ was measured at least ten times in the vicinity of the FBGs using a micrometer with $1\,\mu\text{m}$ resolution. The mean and the standard deviation of these measurements are listed in Table~\ref{tab:repeatability_summary} along with the number and length of the FBGs for all the fibers tested.
+% [v7 / consenso] PEEK-3 mantenido como Thin PEEK* y fraccion poliimida actualizada a ~5-7% (verificado por Sara)
+\chg{To study the effect of coating thickness, thick PEEK-coated fibers ($\sim 400\,\mu\text{m}$) were compared with thin-coated fibers ($150\text{--}200\,\mu\text{m}$) with polyimide, Ormocer, and Ormocer-T coatings. Because PEEK is extruded at high temperature and is not transparent to femtosecond-laser inscription, the gratings are first inscribed through a standard polyimide primary coating ($\sim 150\text{--}155\,\mu\text{m}$), over which the PEEK layer is subsequently extruded. In the three thick PEEK fibers, this polyimide underlayer accounts for $\approx 5\text{--}7\%$ of the total coating cross-sectional area, so their thermal response is governed by the PEEK jacket. In contrast, PEEK-3 consists of a $150\,\mu\text{m}$ polyimide-coated fiber with only a thin extruded PEEK outer layer of a few micrometers ($>80\%$ polyimide by area).} Because the thickness of the coating can vary slightly along the fiber, its outer diameter $D$ was measured at least ten times in the vicinity of the FBGs using a micrometer with $1\,\mu\text{m}$ resolution. The mean and the standard deviation of these measurements are listed in Table~\ref{tab:repeatability_summary} along with the number and length of the FBGs for all the fibers tested.
 
 % ==========================================
 \section{Methodology}
@@ -237,25 +237,25 @@ The same procedure is applied to all runs, with a few caveats. Because the press
     \centering
     \footnotesize
     \setlength{\tabcolsep}{5.8pt}
-    \caption{Specifications, thermal sensitivity, cycling repeatability, and response uniformity of all tested fiber configurations over three independent experimental runs. All fibers share a common silica cladding diameter of $d = 125\,\mu\text{m}$, with the measured outer diameters $D$ ordered from largest to smallest. \chg{The thick PEEK configurations ($^{\ast}$) carry a thin ($\sim 155\,\mu\text{m}$) polyimide primary coating underneath the extruded PEEK ($<5\%$ of the coating cross-sectional area).}}
+    \caption{Specifications, thermal sensitivity, cycling repeatability, and response uniformity of all tested fiber configurations over three independent experimental runs. All fibers share a common silica cladding diameter of $d = 125\,\mu\text{m}$, with the measured outer diameters $D$ ordered from largest to smallest. \chg{All PEEK-coated configurations ($^{\ast}$) carry a $\sim 150\text{--}155\,\mu\text{m}$ polyimide primary coating underneath the extruded PEEK; this underlayer accounts for $\approx 5\text{--}7\%$ of the coating cross-sectional area in the thick PEEK fibers, and for $>80\%$ in PEEK-3 (thin PEEK outer layer of a few $\mu\text{m}$).}}
     \label{tab:repeatability_summary}
     \begin{tabular}{lllcccccc}
         \toprule
         \textbf{Fiber ID} & \textbf{Coating} & \textbf{Supplier} & \textbf{Outer Diameter ($D$)} & \textbf{\# FBGs} & \textbf{FBG Length} & \textbf{Mean Sens.} & \textbf{Worst Repeat.} & \textbf{Uniformity} \\
                           &                  &                   & ($\mu\text{m}$)               &                  & (mm)                & (pm/K)              & (\%)                 & (\%)                \\
         \midrule
-        PEEK-1  & \chg{PEEK$^{\ast}$}      & ENGIONIC & $434 \pm 2$ & 1 & 5  & $20.6 \pm 0.1$   & 0.9 & --- \\
-        PEEK-2  & \chg{PEEK$^{\ast}$}      & ENGIONIC & $409 \pm 6$ & 3 & 5  & $19.6 \pm 0.4$   & 8.4 & 3.4 \\
-        PEEK-4  & \chg{PEEK$^{\ast}$}      & ENGIONIC & $390 \pm 6$ & 2 & 5  & $18.9 \pm 0.3$   & 2.7 & 5.0 \\
+        PEEK-1  & \chg{Thick PEEK$^{\ast}$} & ENGIONIC & $434 \pm 2$ & 1 & 5  & $20.6 \pm 0.1$   & 0.9 & --- \\
+        PEEK-2  & \chg{Thick PEEK$^{\ast}$} & ENGIONIC & $409 \pm 6$ & 3 & 5  & $19.6 \pm 0.4$   & 8.4 & 3.4 \\
+        PEEK-4  & \chg{Thick PEEK$^{\ast}$} & ENGIONIC & $390 \pm 6$ & 2 & 5  & $18.9 \pm 0.3$   & 2.7 & 5.0 \\
         ORMO-1  & Ormocer   & FBGS     & $195 \pm 1$ & 4 & 8  & $7.19 \pm 0.03$  & 2.6 & 0.9 \\
         ORMOT-1 & Ormocer-T & FBGS     & $157 \pm 3$ & 4 & 10 & $4.71 \pm 0.02$  & 1.5 & 1.1 \\
-        % [v7] PEEK-3 -> POLY-2 (Polyimide + thin PEEK)
-        \chg{POLY-2}  & \chg{Polyimide + thin PEEK} & ENGIONIC & $155 \pm 1$ & 1 & 5  & $3.09 \pm 0.02$  & 0.9 & --- \\
+        % [v7 / consenso] PEEK-3 con Coating Thin PEEK*
+        \chg{PEEK-3}  & \chg{Thin PEEK$^{\ast}$}  & ENGIONIC & $155 \pm 1$ & 1 & 5  & $3.09 \pm 0.02$  & 0.9 & --- \\
         POLY-1  & Polyimide & ENGIONIC & $154 \pm 1$ & 2 & 9  & $3.64 \pm 0.02$  & 1.9 & 0.2 \\
         \bottomrule
     \end{tabular}
 \end{table*}
-% [PENDIENTE con Anselmo - Tabla 2] Anselmo propone usar "Thick PEEK*" (PEEK-1/2/4) y "Thin PEEK*" (POLY-2) en la columna Coating, todos con asterisco explicando la capa base de poliimida (~150-155 um: <5% del área en gruesas, >80% en POLY-2). Confirmar si mantenemos el ID POLY-2 con Coating "Thin PEEK*".
+% [v7 / consenso] Thick PEEK* / Thin PEEK* con asterisco en todas las PEEK y ~5-7% de poliimida en las gruesas (4.9%, 5.5%, 6.2%).
 
 % [v7 / resp. Anselmo] quitado "and strain-transfer efficiency" (a igual material solo cambia el espesor)
 As described in Sec.~\ref{subsec:protocol}, the thermal sensitivity of each fiber configuration was evaluated in three independent runs, conducted under similar cooldown and depressurization conditions on separate days. Fig.~\ref{fig:peek4_repeatability} shows the sensitivities measured for the dual-sensor PEEK-4 fiber in all three runs. Sensor~1 yields a mean sensitivity of $18.2 \pm 0.5~\text{pm/K}$, where the uncertainty corresponds to the run-to-run standard deviation, representing a repeatability of 2.7\%. Sensor~2 exhibits a consistently higher sensitivity across all cycles, with a mean of $19.6 \pm 0.4~\text{pm/K}$. Averaging over all gratings and thermal cycles yields an overall representative sensitivity of $18.9 \pm 0.3~\text{pm/K}$ for this fiber configuration, with the uncertainty given as the standard error of the mean. Sensor-to-sensor sensitivity variations along the fiber are quantified by the response uniformity, defined as the relative standard deviation of the sensitivities among all sensors, yielding a value of 5.0\% for PEEK-4. This variation likely accounts for local differences in coating thickness, as well as intrinsic differences between the FBGs themselves.
@@ -273,7 +273,7 @@ Table~\ref{tab:repeatability_summary} summarizes the results of the thermal sens
 % [PENDIENTE con Anselmo - PEEK-2 Sensor 3] Datos reales (PEEK-7 en lab): S1 = 18.66 / 18.64 / 19.47 pm/K (2.5%), S2 = 20.14 / 19.02 / 19.89 pm/K (3.0%), S3 = 22.18 (Run 1) / 18.99 (Run 2) / 19.62 (Run 3) pm/K (8.4% con los 3 runs, 2.3% en Runs 2-3). Anselmo sugiere mostrar los plots de esta fibra si realmente se estabilizó tras el primer enfriamiento (opción limpia: añadir panel (b) de PEEK-2 junto a PEEK-4 en Fig. 4).
 
 
-% [v7] nueva Fig. 5 (POLY-2 como poliimida, ajuste 2 params a 3 PEEK gruesas con Sb=0.4 fijo y barras 1 sigma)
+% [v7 / consenso] nueva Fig. 5 (PEEK-3 como Thin PEEK*, ajuste 2 params a 3 Thick PEEK* con Sb=0.4 fijo y barras 1 sigma)
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\columnwidth]{figures/fig_sensitivity_vs_area_ratio_v7.pdf}
@@ -281,7 +281,7 @@ Table~\ref{tab:repeatability_summary} summarizes the results of the thermal sens
     \label{fig:sensitivity_vs_area}
 \end{figure}
 
-Fig.~\ref{fig:sensitivity_vs_area} shows the thermal sensitivity as a function of the cross-sectional area ratio $\beta$ (lower axis) and outer diameter $D$ (upper axis) for all tested fibers. \chg{The sensitivities of the three thick PEEK fibers are fitted to Eq.~\ref{eq:sensitivity_vs_beta}, with $S_b$ fixed to $0.4~\text{pm/K}$~\cite{James2002} and $S_{\max}$ and $E_c/E$ as free parameters; POLY-2 is excluded from this fit because its coating cross-section is dominated by the polyimide primary layer ($>80\%$), whereas in the thick PEEK fibers the polyimide underlayer represents less than $5\%$ of the coating area and has a negligible effect on the fit. The fit yields $S_{\max} = 31 \pm 9~\text{pm/K}$ and $E_c/E = 0.17 \pm 0.14$, corresponding to $E_c \approx 12 \pm 10~\text{GPa}$ for $E \approx 72~\text{GPa}$~\cite{NIST_CryoMaterials}, compatible within the large fit uncertainty with the value reported in the literature ($5.3~\text{GPa}$)~\cite{Wang2025PEEK}. Since the two parameters are strongly anticorrelated and the three fibers span a narrow range of $\beta$, $E_c$ should be interpreted as an effective value within the model.}
+Fig.~\ref{fig:sensitivity_vs_area} shows the thermal sensitivity as a function of the cross-sectional area ratio $\beta$ (lower axis) and outer diameter $D$ (upper axis) for all tested fibers. \chg{The sensitivities of the three thick PEEK fibers are fitted to Eq.~\ref{eq:sensitivity_vs_beta}, with $S_b$ fixed to $0.4~\text{pm/K}$~\cite{James2002} and $S_{\max}$ and $E_c/E$ as free parameters; PEEK-3 is excluded from this fit because its coating cross-section is dominated by the polyimide primary layer ($>80\%$), whereas in the thick PEEK fibers the polyimide underlayer represents $\approx 5\text{--}7\%$ of the coating area and has a negligible effect on the fit. The fit yields $S_{\max} = 31 \pm 9~\text{pm/K}$ and $E_c/E = 0.17 \pm 0.14$, corresponding to $E_c \approx 12 \pm 10~\text{GPa}$ for $E \approx 72~\text{GPa}$~\cite{NIST_CryoMaterials}, compatible within the large fit uncertainty with the value reported in the literature ($5.3~\text{GPa}$)~\cite{Wang2025PEEK}. Since the two parameters are strongly anticorrelated and the three fibers span a narrow range of $\beta$, $E_c$ should be interpreted as an effective value within the model.}
 
 \chg{Eq.~\ref{eq:sensitivity_vs_beta} predicts a sublinear increase of the sensitivity with coating thickness. The thick PEEK fibers ($\beta \approx 8.7\text{--}11.1$) reach about $60\text{--}65\%$ of the fitted $S_{\max}$. In the thin-coating regime ($\beta \lesssim 1.5$), the measured sensitivities lie close to or above the extrapolated PEEK curve, with ORMOT-1 showing the clearest excess. Thicker coatings of polyimide, Ormocer, and Ormocer-T would be required to determine their asymptotic sensitivity.}
 
@@ -306,8 +306,8 @@ The smallest temperature change a sensor can resolve depends on its sensitivity 
 
 The direct point-to-point comparison between the FBG and RTD measurements yields an RMS difference of $2.5~\text{mK}$. This is slightly higher than the quadrature sum of the individual linear-fit residuals ($2.1~\text{mK}$), indicating additional differential fluctuations between the RTD and FBG sensors due to their slightly different positions within the sensing capsule.
 
-% [v7] PEEK-3 -> POLY-2 en texto, nueva Fig. 8 (390 um y POLY-2) y Tabla 3
-To evaluate thermal tracking under more abrupt yet still small temperature variations, all 20 plateaus from the three runs of PEEK-4 Sensor~1 were compared point-to-point against the reference RTD. This comparison is shown in Fig.~\ref{fig:peek4_all_plateaus_grid}, where panels are grouped by run (rows) and ordered from $92.5~\text{K}$ down to $77.1~\text{K}$ (columns). Both in flat plateaus (variations within $5~\text{mK}$) and in steps with larger temperature drifts ($20\text{--}100~\text{mK}$), the FBG closely follows the RTD measurements. Fig.~\ref{fig:peek4_rms_histogram} shows the histogram of the point-to-point RMS values for all 20 plateaus of PEEK-4, alongside the 18 plateaus of \chg{POLY-2}. For PEEK-4, the vast majority of plateaus exhibit an RMS below $5~\text{mK}$, with three clear outliers corresponding to steps near atmospheric pressure, where manual valve adjustments induced stronger boiling in the bath. Because these outliers stem from manual pressure regulation rather than FBG design or interrogator performance, they can be avoided with automated pressure control. Excluding these three outliers, the mean RMS is $3.1~\text{mK}$ ($4.5~\text{mK}$ across all 20 plateaus).
+% [v7 / consenso] PEEK-3 en texto, Fig. 8 (390 um y PEEK-3) y Tabla 3
+To evaluate thermal tracking under more abrupt yet still small temperature variations, all 20 plateaus from the three runs of PEEK-4 Sensor~1 were compared point-to-point against the reference RTD. This comparison is shown in Fig.~\ref{fig:peek4_all_plateaus_grid}, where panels are grouped by run (rows) and ordered from $92.5~\text{K}$ down to $77.1~\text{K}$ (columns). Both in flat plateaus (variations within $5~\text{mK}$) and in steps with larger temperature drifts ($20\text{--}100~\text{mK}$), the FBG closely follows the RTD measurements. Fig.~\ref{fig:peek4_rms_histogram} shows the histogram of the point-to-point RMS values for all 20 plateaus of PEEK-4, alongside the 18 plateaus of \chg{PEEK-3}. For PEEK-4, the vast majority of plateaus exhibit an RMS below $5~\text{mK}$, with three clear outliers corresponding to steps near atmospheric pressure, where manual valve adjustments induced stronger boiling in the bath. Because these outliers stem from manual pressure regulation rather than FBG design or interrogator performance, they can be avoided with automated pressure control. Excluding these three outliers, the mean RMS is $3.1~\text{mK}$ ($4.5~\text{mK}$ across all 20 plateaus).
 
 \begin{figure*}[!t]
     \centering
@@ -319,11 +319,11 @@ To evaluate thermal tracking under more abrupt yet still small temperature varia
 \begin{figure}[!h]
     \centering
     \includegraphics[width=\columnwidth]{figures/peek4_vs_poly2_rms_histogram_overlaid.pdf}
-    \caption{Histogram of the point-to-point difference $\mathrm{RMS}(T_{\mathrm{FBG}} - T_{\mathrm{RTD}})$ across all 20 plateaus of PEEK-4 Sensor~1 and all 18 plateaus of \chg{POLY-2} over three independent runs.}
+    \caption{Histogram of the point-to-point difference $\mathrm{RMS}(T_{\mathrm{FBG}} - T_{\mathrm{RTD}})$ across all 20 plateaus of PEEK-4 Sensor~1 and all 18 plateaus of \chg{PEEK-3} over three independent runs.}
     \label{fig:peek4_rms_histogram}
 \end{figure}
 
-All fiber configurations with thinner coatings ($D \le 200~\mu\text{m}$) exhibit a mean RMS slightly below $10~\text{mK}$; for instance, \chg{POLY-2} yields a mean RMS of $8.5~\text{mK}$ (Fig.~\ref{fig:peek4_rms_histogram}). A semi-quantitative noise decomposition can be constructed from the $\sigma_{\mathrm{total}}$ measurements of \chg{PEEK-4 and POLY-2}, as summarized in Table~\ref{tab:thermal_resolution}. Since the intrinsic resolution is expected to scale as $1/S$---a factor of $5.9$ in this case---, assuming comparable bath fluctuations across both sets of runs ($\sigma_{\mathrm{bath}} \simeq 2.8~\text{mK}$) yields an intrinsic resolution of $\sigma_{\mathrm{resol}} \simeq 1.4~\text{mK}$ for the thick-coated PEEK-4 fiber ($1.36~\text{mK}$ in the table to ensure numerical consistency).
+All fiber configurations with thinner coatings ($D \le 200~\mu\text{m}$) exhibit a mean RMS slightly below $10~\text{mK}$; for instance, \chg{PEEK-3} yields a mean RMS of $8.5~\text{mK}$ (Fig.~\ref{fig:peek4_rms_histogram}). A semi-quantitative noise decomposition can be constructed from the $\sigma_{\mathrm{total}}$ measurements of \chg{PEEK-4 and PEEK-3}, as summarized in Table~\ref{tab:thermal_resolution}. Since the intrinsic resolution is expected to scale as $1/S$---a factor of $5.9$ in this case---, assuming comparable bath fluctuations across both sets of runs ($\sigma_{\mathrm{bath}} \simeq 2.8~\text{mK}$) yields an intrinsic resolution of $\sigma_{\mathrm{resol}} \simeq 1.4~\text{mK}$ for the thick-coated PEEK-4 fiber ($1.36~\text{mK}$ in the table to ensure numerical consistency).
 
 Applying this value to the linear-regime RTD--FBG comparison ($\sigma_{\mathrm{total}} = 2.5~\text{mK}$) implies a lower differential bath fluctuation of $\sigma_{\mathrm{bath}} \simeq 2.1~\text{mK}$, as expected since this plateau was specifically selected for its thermal stability. Finally, substituting these resolution estimates into the individual comparisons of the RTD and FBG traces against the linear drift model yields consistent bath fluctuations of $\sigma_{\mathrm{bath}} = 1.1\text{--}1.2~\text{mK}$ and an intrinsic resolution of $0.3~\text{mK}$ for the reference RTD, in agreement with~\cite{RTDs_paper}.
 
@@ -333,7 +333,7 @@ To conclude, Table~\ref{tab:thermal_resolution} provides a coherent summary of a
     \centering
     \small
     \setlength{\tabcolsep}{4.5pt}
-    \caption{Quadrature decomposition of the RMS residual contributions (in mK), $\sigma_{\mathrm{total}}^2 = (\sigma_{\mathrm{resol}}^{\mathrm{RTD}})^2 + (\sigma_{\mathrm{resol}}^{\mathrm{FBG}})^2 + \sigma_{\mathrm{bath}}^2$, for the linear regime and the full plateau dataset. The ratio of FBG intrinsic resolutions between \chg{POLY-2} and PEEK-4 (Sensor~1) is fixed at $5.9$, corresponding to the inverse ratio of their thermal sensitivities ($18.2 / 3.09$).}
+    \caption{Quadrature decomposition of the RMS residual contributions (in mK), $\sigma_{\mathrm{total}}^2 = (\sigma_{\mathrm{resol}}^{\mathrm{RTD}})^2 + (\sigma_{\mathrm{resol}}^{\mathrm{FBG}})^2 + \sigma_{\mathrm{bath}}^2$, for the linear regime and the full plateau dataset. The ratio of FBG intrinsic resolutions between \chg{PEEK-3} and PEEK-4 (Sensor~1) is fixed at $5.9$, corresponding to the inverse ratio of their thermal sensitivities ($18.2 / 3.09$).}
 
     \label{tab:thermal_resolution}
     \begin{tabular}{lcccc}
@@ -344,7 +344,7 @@ To conclude, Table~\ref{tab:thermal_resolution} provides a coherent summary of a
         \midrule
         \multicolumn{5}{l}{\textit{All plateaus (excluding outliers)}} \\    
         RTD--(PEEK-4)  & 0.3   &  1.36   & 2.8 & 3.1     \\ 
-        \chg{RTD--(POLY-2)}  & 0.3   &  8.0    & 2.8 & 8.5     \\ 
+        \chg{RTD--(PEEK-3)}  & 0.3   &  8.0    & 2.8 & 8.5     \\ 
         \midrule
         \multicolumn{5}{l}{\textit{Linear regime}} \\
         RTD--(PEEK-4)  & 0.3   &  1.36  & 2.1  & 2.5     \\                      
@@ -365,8 +365,8 @@ This work presents the characterization of Fiber Bragg Grating (FBG) sensors for
  
 Comparing coatings of different polymers and thicknesses demonstrates that, at cryogenic temperatures, sensor sensitivity is governed by the strain transferred from the coating to the silica fiber due to their thermal expansion mismatch. 
 
-% [v7] actualizado a POLY-2, anadida frase de 3.1 mK / <5 mK y ajuste 2 params (31 +- 9 pm/K)
-Among all tested configurations, coating thickness is the dominant parameter: \chg{the thick PEEK-coated fibers ($\sim 400~\mu\text{m}$) reach $S \simeq 20~\text{pm/K}$, five to six times the response of the $\sim 155~\mu\text{m}$ polyimide-coated fibers.}
+% [v7 / consenso] actualizado a thin-coated (~155 um) fibers, 3.1 mK / <5 mK y ajuste 2 params (31 +- 9 pm/K)
+Among all tested configurations, coating thickness is the dominant parameter: \chg{the thick PEEK-coated fibers ($\sim 400~\mu\text{m}$) reach $S \simeq 20~\text{pm/K}$, five to six times the response of the thin-coated ($\sim 155~\mu\text{m}$) fibers.}
 
 This result enables millikelvin-level thermometry, as proven experimentally by our small-variation tracking measurements, which achieve an intrinsic resolution of $1.4~\text{mK}$ for the thick PEEK fibers after suppressing interrogator noise with a $1~\text{s}$ moving-average filter. \chg{In direct point-to-point comparisons with the reference RTD across temperature plateaus, the thick PEEK fiber achieves a mean RMS difference of $3.1~\text{mK}$ (compared to $8.5~\text{mK}$ for the thin polyimide-coated fiber), fulfilling the sub-$5~\text{mK}$ precision required to resolve $20~\text{mK}$ cryogenic gradients.}
 
